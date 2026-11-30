@@ -114,7 +114,7 @@
 	border-top: 1px solid #dfd8cd;
 }
 
-.contact-location__details h3 {
+.contact-location__map h3 {
 	font-size: 26px;
 }
 
@@ -126,16 +126,34 @@
 }
 
 .contact-location__heading {
-	display: flex;
-	align-items: baseline;
-	gap: 12px;
+	font-size: clamp(1.75rem, 2.4vw, 2.125rem);
+	line-height: 1.15;
 }
 
-.contact-location__heading svg {
-	flex: 0 0 auto;
-	align-self: flex-start;
-	margin-top: 4px;
+.contact-location__address {
+	margin: 20px 0 0;
+}
+
+.contact-location__address dt {
 	color: var(--color-terracotta-text);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+}
+
+.contact-location__address dd {
+	margin: 6px 0 0;
+	font-size: 16px;
+	line-height: 1.6;
+}
+
+.contact-location__address::after {
+	display: block;
+	width: 40px;
+	height: 2px;
+	margin-top: 16px;
+	background: var(--color-terracotta);
+	content: '';
 }
 
 .contact-location__map {
@@ -264,6 +282,46 @@
 .contact-connect svg {
 	flex: 0 0 auto;
 	color: var(--color-terracotta-text);
+}
+
+.contact-connect .contact-connect__icon--instagram {
+	color: #c13584;
+}
+
+.contact-connect .contact-connect__icon--facebook {
+	color: #1877f2;
+}
+
+@media (min-width: 460px) {
+	#reservas .contact-connect__links {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	#reservas li:last-child {
+		grid-column: 1 / -1;
+	}
+
+	#reservas li:first-child a {
+		padding-inline-end: clamp(6px, 1vw, 16px);
+	}
+
+	#reservas li:nth-child(2) a {
+		position: relative;
+		padding-inline-start: clamp(6px, 1vw, 16px);
+	}
+
+	#reservas li:nth-child(2) a::before {
+		position: absolute;
+		inset-inline-start: 0;
+		inset-block: 30%;
+		border-inline-start: 1px solid #d9d1c5;
+		content: '';
+	}
+
+	#reservas li:not(:last-child) a {
+		gap: clamp(5px, 0.7vw, 12px);
+	}
 }
 
 .contact-connect__arrow {

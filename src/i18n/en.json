@@ -25,16 +25,7 @@
       "activities": "Things to Do",
       "contact": "Contact",
       "direct": "Get in Touch",
-      "directPending": "Get in touch; contact link coming soon",
       "menu": "Menu"
-    },
-    "placeholder": {
-      "photoPending": "Photo pending",
-      "photoProvided": "Photo coming soon.",
-      "photoSelect": "Photo coming soon.",
-      "photoToSelect": "Photo coming soon",
-      "imageSelect": "Image coming soon.",
-      "imageToSelect": "Image coming soon"
     },
     "footer": {
       "brand": "Tiki Hostel",
@@ -47,7 +38,7 @@
       "socialLabel": "Social media",
       "legalLabel": "Provisional legal information",
       "booking": "Booking",
-      "airbnb": "Airbnb",
+      "hostelworld": "Hostelworld",
       "whatsapp": "WhatsApp",
       "instagram": "Instagram",
       "facebook": "Facebook",
@@ -59,7 +50,6 @@
       "contactReservation": "Contact & Booking",
       "contactReservationLower": "Contact & booking",
       "directLower": "Get in touch",
-      "directPending": "Get in touch; contact link coming soon",
       "betweenVolcanoes": "Between two volcanoes",
       "copyright": "© 2026 Tiki Hostel Ometepe. Rivas, Nicaragua."
     },
@@ -72,6 +62,11 @@
       "dialogMessage": "Your browser is set to English. Would you like to explore Tiki Hostel in English or continue in Spanish?",
       "continueSpanish": "Continue in Spanish",
       "toast": "You can change the language anytime from the menu at the top of the page."
+    },
+    "whatsappMessages": {
+      "activities": "Hi! What activities are available at Tiki Hostel Ometepe?",
+      "general": "Hi! I'd like to know more about Tiki Hostel Ometepe.",
+      "booking": "Hi! I'd like to check availability for a stay at Tiki Hostel Ometepe."
     }
   },
   "home": {
@@ -157,12 +152,10 @@
     "contact": {
       "title": "Ready to plan your Ometepe stay?",
       "description": "Message us directly with your plans. We don't offer instant bookings on this site, so we can confirm current availability and respect the hostel's capacity.",
-      "buttonLabel": "Chat on WhatsApp; link coming soon",
       "button": "Chat on WhatsApp"
     },
     "footer": {
-      "description": "Your wooden retreat for slow days on Ometepe Island, Rivas, Nicaragua.",
-      "directPending": "Get in touch; contact link coming soon"
+      "description": "Your wooden retreat for slow days on Ometepe Island, Rivas, Nicaragua."
     }
   },
   "hostel": {
@@ -180,14 +173,6 @@
       "eyebrow": "Rooms & Places to Stay",
       "title": "Find Your Place to Unwind",
       "firstNote": "A simple retreat, close to nature.",
-      "firstImages": [
-        "Room / main view",
-        "Room / second view",
-        "Room / third view",
-        "Room / photo pending 4",
-        "Room / photo pending 5",
-        "Room / photo pending 6"
-      ],
       "firstCarousel": {
         "label": "Room photo gallery",
         "previous": "Previous image",
@@ -198,18 +183,11 @@
     },
     "spaces": {
       "eyebrow": "Shared Spaces",
-      "title": ["Spaces to Gather", " & Unwind"],
-      "description": "Shared spaces to slow down, connect with fellow travelers, and enjoy the island atmosphere.",
-      "images": [
-        "Shared spaces / photo pending 1",
-        "Shared spaces / photo pending 2",
-        "Shared spaces / photo pending 3",
-        "Shared spaces / photo pending 4",
-        "Shared spaces / photo pending 5",
-        "Shared spaces / photo pending 6",
-        "Shared spaces / photo pending 7",
-        "Shared spaces / photo pending 8"
+      "title": [
+        "Spaces to Gather",
+        " & Unwind"
       ],
+      "description": "Shared spaces to slow down, connect with fellow travelers, and enjoy the island atmosphere.",
       "carousel": {
         "label": "Shared spaces photo gallery",
         "previous": "Previous image",
@@ -266,7 +244,6 @@
       "eyebrow": "Questions & Bookings",
       "title": "Thinking about staying at Tiki?",
       "description": "Reach out to the team for the latest details and help with booking through an external platform.",
-      "buttonLabel": "Chat on WhatsApp; link coming soon",
       "button": "Chat on WhatsApp"
     },
     "footer": {
@@ -276,7 +253,7 @@
   "activities": {
     "meta": {
       "title": "Things to Do | Tiki Hostel Ometepe",
-      "description": "Explore ways to experience Ometepe from Tiki Hostel. Routes, conditions, and availability are still being confirmed."
+      "description": "Discover Ometepe by kayak, on horseback, or on foot. Explore the landscapes of Maderas Volcano and photographs from around the island."
     },
     "hero": {
       "eyebrow": "EXPERIENCES ON OMETEPE",
@@ -331,24 +308,25 @@
   "contact": {
     "meta": {
       "title": "Contact | Tiki Hostel Ometepe",
-      "description": "Find ways to contact Tiki Hostel Ometepe, get to Ometepe Island, Rivas, Nicaragua, and explore external booking options. Some links are still being confirmed."
+      "description": "Find ways to contact Tiki Hostel Ometepe, get to Ometepe Island, Rivas, Nicaragua, and explore external booking options."
     },
     "hero": {
       "eyebrow": "Ometepe Island",
       "title": "Get in Touch",
-      "description": "Have a question? Planning a stay? We'd love to hear from you. Contact details and booking links are still being confirmed."
+      "description": "Have a question? Planning a stay? We'd love to hear from you."
     },
     "whatsapp": {
       "eyebrow": "Say Hello",
       "title": "Chat with Us on WhatsApp",
-      "description": "Reach the Tiki team directly once the WhatsApp number and link are confirmed.",
-      "buttonLabel": "Chat on WhatsApp; link coming soon",
+      "description": "Message the Tiki team directly on WhatsApp.",
       "button": "Chat on WhatsApp"
     },
     "location": {
       "eyebrow": "On Ometepe",
       "title": "Find Us",
       "generalLabel": "In the heart of Ometepe",
+      "addressLabel": "ADDRESS",
+      "address": "Playa Santa Cruz, 125 meters north of Hotel Istiam.",
       "general": "Ometepe Island, Rivas, Nicaragua.",
       "arrival": "Open our location in Google Maps and plan your arrival.",
       "mapLabel": "View our location on Google Maps",
@@ -381,8 +359,6 @@
       "description": "Get in touch with us or use our booking platform.",
       "bookingLabel": "View on Booking.com",
       "booking": "View on Booking.com",
-      "airbnbLabel": "View on Airbnb; link to be confirmed",
-      "airbnb": "View on Airbnb",
       "bookingDescription": "Find information and availability on our Booking.com page.",
       "direct": "Book directly with us"
     },

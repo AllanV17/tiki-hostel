@@ -1,4 +1,5 @@
 ---
+import { getWhatsAppUrl } from '../config/external-links';
 import type { Language, SiteContent } from '../i18n';
 import { Image } from 'astro:assets';
 import logo from '../assets/tiki-hostel-logo-blanco.png';
@@ -21,16 +22,7 @@ const isActivities = activePage === 'activities';
 const isContact = activePage === 'contact';
 const homeHref = getLocalizedHref('home', language);
 const hostelHref = getLocalizedHref('hostel', language);
-// Until direct contact URLs are confirmed, the CTA targets the relevant page section.
-const contactHref = activePage === null
-	? getLocalizedHref('contact', language) + '#whatsapp'
-	: isActivities
-	? '#consulta-actividades'
-	: isHostel
-		? '#consulta-hostal'
-		: isContact
-			? '#whatsapp'
-			: '#contacto';
+const contactHref = getWhatsAppUrl(content.shared.whatsappMessages.general);
 const activitiesHref = getLocalizedHref('activities', language);
 const contactPageHref = getLocalizedHref('contact', language);
 // Both language controls keep visitors on the equivalent page.
@@ -66,10 +58,9 @@ const enHref = language === 'en' ? currentHref : equivalentHref;
 			<a
 				class="button button--small"
 				href={contactHref}
-				data-link-placeholder={!isActivities && activePage !== null ? '' : undefined}
-				aria-label={!isActivities && activePage !== null
-					? content.shared.nav.directPending
-					: undefined}>{content.shared.nav.direct}</a
+				target="_blank"
+				rel="noopener noreferrer"
+				>{content.shared.nav.direct}</a
 			>
 			<div class="language-switcher" data-language-switcher>
 				<button
@@ -200,10 +191,9 @@ const enHref = language === 'en' ? currentHref : equivalentHref;
 					<a
 						class="button button--small"
 						href={contactHref}
-							data-link-placeholder={!isActivities && activePage !== null ? '' : undefined}
-							aria-label={!isActivities && activePage !== null
-							? content.shared.nav.directPending
-							: undefined}>{content.shared.nav.direct}</a
+						target="_blank"
+						rel="noopener noreferrer"
+						>{content.shared.nav.direct}</a
 					>
 					<div
 						class="mobile-nav__languages"

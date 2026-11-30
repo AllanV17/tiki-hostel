@@ -2,13 +2,21 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 interface Props {
-	src?: ImageMetadata;
-	alt?: string;
-	variant?: 'light' | 'dark';
+	src: ImageMetadata;
+	alt: string;
 }
-const { src, alt = '', variant = 'light' } = Astro.props;
+const { src, alt } = Astro.props;
+// A landscape photo must cover the full height of the 4:5 card.
+const scale = Math.max(1, (1.25 * src.width) / src.height);
 ---
 
-<div class:list={['activity-image-placeholder', `activity-image-placeholder--${variant}`]} aria-hidden={src ? undefined : 'true'}>
-	{src && <Image src={src} alt={alt} format="webp" loading="lazy" />}
+<div class="activity-image-placeholder">
+	<Image
+		src={src}
+		alt={alt}
+		format="webp"
+		widths={[440, 640, 800, 1024, src.width]}
+		sizes={`(max-width: 560px) calc((100vw - 44px) * ${scale}), (max-width: 820px) calc((50vw - 32px) * ${scale}), calc(min(33vw, 410px) * ${scale})`}
+		loading="lazy"
+	/>
 </div>

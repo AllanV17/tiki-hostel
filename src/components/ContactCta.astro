@@ -1,4 +1,5 @@
 ---
+import { getWhatsAppUrl } from '../config/external-links';
 import type { SiteContent } from '../i18n';
 const { content } = Astro.props;
 interface Props {
@@ -19,9 +20,9 @@ interface Props {
 		<div class="contact-cta__actions">
 			<a
 				class="button"
-				href="#contacto"
-				data-link-placeholder
-				aria-label={content.home.contact.buttonLabel}
+				href={getWhatsAppUrl(content.shared.whatsappMessages.general)}
+				target="_blank"
+				rel="noopener noreferrer"
 				>{content.home.contact.button}</a
 			>
 		</div>

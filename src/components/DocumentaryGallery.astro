@@ -25,23 +25,25 @@ const images = [swingImage, forestImage, sharedLifeImage, landscapeImage];
 			</h2>
 			<p class="eyebrow eyebrow--terracotta">{content.home.gallery.hashtag}</p>
 		</div>
-		<div class="gallery-grid" aria-label={content.home.gallery.label} data-reveal="in">
-			{
-				images.map((image, index) => (
-					<div class="gallery-grid__item">
-						<Image
-							src={image}
-							format={image.format}
-							width={640}
-							widths={[320, 640]}
-							sizes="(max-width: 820px) 50vw, 25vw"
-							alt={content.home.gallery.imageAlts[index]}
-							class="home-photo"
-							loading="lazy"
-						/>
-					</div>
-				))
-			}
+		<div
+			class="gallery-grid"
+			aria-label={content.home.gallery.label}
+			data-reveal="in"
+		>
+			{images.map((image, index) => (
+				<div class="gallery-grid__item">
+					<Image
+						src={image}
+						format="webp"
+						width={640}
+						widths={[320, 640]}
+						sizes="auto, (max-width: 820px) 50vw, 25vw"
+						alt={content.home.gallery.imageAlts[index]}
+						class="home-photo"
+						loading="lazy"
+					/>
+				</div>
+			))}
 		</div>
 	</div>
 </section>

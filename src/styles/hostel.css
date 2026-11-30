@@ -55,57 +55,6 @@
 	text-align: right;
 }
 
-.hostel-image {
-	position: relative;
-	min-width: 0;
-	min-height: 160px;
-	overflow: hidden;
-	border-radius: 16px;
-	background: #d8d1c7;
-	color: #858078;
-}
-
-.hostel-image--secondary {
-	background: #b8aea2;
-	color: #746e66;
-}
-
-.hostel-image--detail {
-	background: #a49a8c;
-	color: #71695f;
-}
-
-.hostel-image__label {
-	position: absolute;
-	top: 22px;
-	left: 20px;
-	max-width: calc(100% - 36px);
-	font-size: 10px;
-	font-weight: 700;
-	line-height: 1.4;
-	text-transform: uppercase;
-}
-
-.hostel-image__label::before {
-	display: inline-block;
-	width: 20px;
-	height: 1px;
-	margin: 0 9px 3px 0;
-	background: currentColor;
-	content: '';
-}
-
-.hostel-image__pending {
-	position: absolute;
-	right: 16px;
-	bottom: 18px;
-	left: 20px;
-	font-family: var(--font-display);
-	font-size: 15px;
-	font-style: italic;
-	line-height: 1.2;
-}
-
 .hostel-hero {
 	padding-block: 72px 96px;
 	border-bottom: 1px solid #e3ded6;
@@ -287,14 +236,13 @@
 	text-align: left;
 }
 
-.hostel-experience__image {
+.hostel-experience__media {
 	grid-column: 1;
 	grid-row: 1 / 5;
-	display: block;
 	width: 100%;
 	height: 600px;
+	overflow: hidden;
 	border-radius: 16px;
-	object-fit: cover;
 }
 
 .hostel-experience__heading .hostel-eyebrow {
@@ -473,7 +421,7 @@
 		grid-column: auto;
 		grid-row: auto;
 	}
-	.hostel-experience__image {
+	.hostel-experience__media {
 		max-width: 520px;
 		height: auto;
 		aspect-ratio: 3 / 4;
@@ -535,20 +483,6 @@
 	}
 	.hostel-room__intro .hostel-room__note {
 		font-size: 17px;
-	}
-	.hostel-image__label {
-		top: 14px;
-		left: 12px;
-		font-size: 8px;
-	}
-	.hostel-image__label::before {
-		width: 12px;
-		margin-right: 5px;
-	}
-	.hostel-image__pending {
-		bottom: 12px;
-		left: 12px;
-		font-size: 12px;
 	}
 	.hostel-spaces {
 		padding-block: 76px;

@@ -1,0 +1,34 @@
+Tiki Hostel Ometepe — estado de los enlaces
+
+1. Hostelworld — confirmado
+
+  URL: https://www.hostelworld.com/es/albergues/p/322155/tiki-hostel-ometepe/
+  El footer ES/EN usa hostelworldUrl desde src/config/external-links.ts.
+  El icono local src/assets/icons/hostelworld.svg procede de la cabecera
+  oficial: https://sc.hwstatic.com/wds/logos/brand/hw-icon.svg
+
+2. WhatsApp y reserva directa — confirmados
+
+  Número oficial: 50587290518. Si cambia, editar únicamente whatsappNumber
+  en src/config/external-links.ts. La función getWhatsAppUrl construye el
+  enlace wa.me con ese número y codifica el texto con encodeURIComponent.
+
+  Los mensajes se editan en shared.whatsappMessages de src/i18n/es.json y
+  src/i18n/en.json. El idioma de la página determina el texto del borrador.
+
+  • general: «Consulta directa» en la cabecera de escritorio y móvil y en
+    el hero de Inicio, los botones de WhatsApp de Inicio, Hostal y Contacto,
+    y «WhatsApp» en el footer.
+  • booking: «Reserva directa» en el footer y «Reserva directamente con
+    nosotros» en Contacto. Ambos consultan disponibilidad.
+
+  • activities: «Consultar actividades» abre WhatsApp con una consulta sobre
+    las actividades disponibles en el idioma de la página.
+
+  La cabecera y el footer de la página 404 usan el mismo número.
+
+Prueba local
+
+  Ejecutar npm run check y npm run build. En escritorio y móvil, abrir un
+  acceso de consulta y otro de reserva en ambos idiomas. Comprobar el
+  número y el texto del borrador. Basta con abrirlo, sin enviar el mensaje.

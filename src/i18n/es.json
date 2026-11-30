@@ -25,16 +25,7 @@
       "activities": "Actividades",
       "contact": "Contacto",
       "direct": "Consulta Directa",
-      "directPending": "Consulta directa, enlace pendiente de configurar",
       "menu": "Menú"
-    },
-    "placeholder": {
-      "photoPending": "Fotografía pendiente",
-      "photoProvided": "Fotografía pendiente de proporcionar.",
-      "photoSelect": "Fotografía pendiente de seleccionar.",
-      "photoToSelect": "Fotografía por seleccionar",
-      "imageSelect": "Imagen pendiente de seleccionar.",
-      "imageToSelect": "Imagen pendiente de seleccionar"
     },
     "footer": {
       "brand": "Tiki Hostel",
@@ -47,7 +38,7 @@
       "socialLabel": "Redes sociales",
       "legalLabel": "Información legal provisional",
       "booking": "Booking",
-      "airbnb": "Airbnb",
+      "hostelworld": "Hostelworld",
       "whatsapp": "WhatsApp",
       "instagram": "Instagram",
       "facebook": "Facebook",
@@ -59,7 +50,6 @@
       "contactReservation": "Contacto y Reserva",
       "contactReservationLower": "Contacto y reserva",
       "directLower": "Consulta directa",
-      "directPending": "Consulta directa, enlace pendiente de configurar",
       "betweenVolcanoes": "Entre dos volcanes",
       "copyright": "© 2026 Tiki Hostel Ometepe. Rivas, Nicaragua."
     },
@@ -72,6 +62,11 @@
       "dialogMessage": "Tu navegador está configurado en inglés. ¿Quieres ver Tiki Hostel en English o continuar en Español?",
       "continueSpanish": "Continuar en Español",
       "toast": "Puedes cambiar el idioma cuando quieras desde el icono de la barra de navegación."
+    },
+    "whatsappMessages": {
+      "activities": "Hola, me gustaría saber qué actividades hay disponibles en Tiki Hostel Ometepe.",
+      "general": "Hola, me gustaría recibir más información sobre Tiki Hostel Ometepe.",
+      "booking": "Hola, me gustaría consultar disponibilidad para alojarme en Tiki Hostel Ometepe."
     }
   },
   "home": {
@@ -157,12 +152,10 @@
     "contact": {
       "title": "¿Quieres trazar tu próxima ruta con nosotros?",
       "description": "Por favor, envíanos tu consulta de forma directa. No gestionamos reservas automáticas para asegurar que la disponibilidad esté sincronizada y respetemos la capacidad de carga del hostal.",
-      "buttonLabel": "Consultar por WhatsApp, enlace pendiente de configurar",
       "button": "Consultar por WhatsApp"
     },
     "footer": {
-      "description": "Tu refugio de madera y contemplación en la Isla de Ometepe, Rivas, Nicaragua.",
-      "directPending": "Consulta directa, enlace pendiente de configurar"
+      "description": "Tu refugio de madera y contemplación en la Isla de Ometepe, Rivas, Nicaragua."
     }
   },
   "hostel": {
@@ -180,14 +173,6 @@
       "eyebrow": "Habitaciones y alojamientos",
       "title": "¿Dónde podemos recibirte?",
       "firstNote": "Un refugio sencillo, rodeado de naturaleza.",
-      "firstImages": [
-        "Alojamiento / vista principal",
-        "Vista secundaria",
-        "Siguiente vista",
-        "Alojamiento / imagen provisional 4",
-        "Alojamiento / imagen provisional 5",
-        "Alojamiento / imagen provisional 6"
-      ],
       "firstCarousel": {
         "label": "Galería de la primera habitación",
         "previous": "Imagen anterior",
@@ -198,18 +183,11 @@
     },
     "spaces": {
       "eyebrow": "Espacios del hostal",
-      "title": ["Lugares para compartir y hacer", " una pausa"],
-      "description": "Áreas comunes e instalaciones se organizarán aquí con una narrativa visual más abierta.",
-      "images": [
-        "Espacios / imagen provisional 1",
-        "Espacios / imagen provisional 2",
-        "Espacios / imagen provisional 3",
-        "Espacios / imagen provisional 4",
-        "Espacios / imagen provisional 5",
-        "Espacios / imagen provisional 6",
-        "Espacios / imagen provisional 7",
-        "Espacios / imagen provisional 8"
+      "title": [
+        "Lugares para compartir y hacer",
+        " una pausa"
       ],
+      "description": "Áreas comunes e instalaciones se organizarán aquí con una narrativa visual más abierta.",
       "carousel": {
         "label": "Galería de espacios comunes",
         "previous": "Imagen anterior",
@@ -266,7 +244,6 @@
       "eyebrow": "Consulta y reserva",
       "title": "¿Quieres quedarte en Tiki?",
       "description": "Contacta al equipo para consultar detalles y continuar con una reserva externa.",
-      "buttonLabel": "Consultar por WhatsApp; enlace pendiente de configurar",
       "button": "Consultar por WhatsApp"
     },
     "footer": {
@@ -276,7 +253,7 @@
   "activities": {
     "meta": {
       "title": "Actividades | Tiki Hostel Ometepe",
-      "description": "Explora las actividades propuestas en Ometepe desde Tiki Hostel. Rutas, condiciones y disponibilidad pendientes de confirmación."
+      "description": "Descubre Ometepe en kayak, a caballo o a pie. Explora los paisajes del volcán Maderas y la galería de fotografías de la isla."
     },
     "hero": {
       "eyebrow": "EXPERIENCIAS EN OMETEPE",
@@ -331,24 +308,25 @@
   "contact": {
     "meta": {
       "title": "Contacto | Tiki Hostel Ometepe",
-      "description": "Información provisional para contactar con Tiki Hostel Ometepe, encontrarlo y consultar sus plataformas de reserva."
+      "description": "Cómo contactar con Tiki Hostel Ometepe, encontrarlo y consultar sus plataformas de reserva."
     },
     "hero": {
       "eyebrow": "Isla de Ometepe",
       "title": "Hablemos",
-      "description": "Un espacio para encontrar la forma de contactar con Tiki, ubicarnos y consultar las plataformas de reserva. Información en preparación."
+      "description": "Un espacio para encontrar la forma de contactar con Tiki, ubicarnos y consultar las plataformas de reserva."
     },
     "whatsapp": {
       "eyebrow": "Contacto directo",
       "title": "Escríbenos por WhatsApp",
-      "description": "Podrás consultar directamente al equipo de Tiki. El número y el enlace están pendientes de confirmar.",
-      "buttonLabel": "Hablar por WhatsApp; enlace pendiente de confirmar",
+      "description": "Escríbenos por WhatsApp para hablar directamente con el equipo de Tiki.",
       "button": "Hablar por WhatsApp"
     },
     "location": {
       "eyebrow": "Ubicación",
       "title": "Encuéntranos",
       "generalLabel": "En el corazón de Ometepe",
+      "addressLabel": "DIRECCIÓN",
+      "address": "Playa Santa Cruz, 125 metros al norte del Hotel Istiam.",
       "general": "Isla de Ometepe, Rivas, Nicaragua.",
       "arrival": "Abre nuestra ubicación en Google Maps y planifica tu llegada.",
       "mapLabel": "Ver ubicación en Google Maps",
@@ -381,8 +359,6 @@
       "description": "Consulta con nosotros o utiliza nuestra plataforma de reservas.",
       "bookingLabel": "Ver en Booking.com",
       "booking": "Ver en Booking.com",
-      "airbnbLabel": "Ver en Airbnb; enlace pendiente de confirmar",
-      "airbnb": "Ver en Airbnb",
       "bookingDescription": "Consulta información y disponibilidad en nuestra página de Booking.com.",
       "direct": "Reserva directamente con nosotros"
     },

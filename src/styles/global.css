@@ -236,8 +236,6 @@ summary:focus-visible {
 	color: #fff;
 }
 
-
-
 .site-header {
 	position: absolute;
 	inset: 0 0 auto;
@@ -305,7 +303,9 @@ summary:focus-visible {
 	font-size: 16px;
 	font-weight: 500;
 	text-decoration: none;
-	transition: color 160ms ease, opacity 160ms ease;
+	transition:
+		color 160ms ease,
+		opacity 160ms ease;
 }
 
 .desktop-nav > a:not(.button):active,
@@ -470,87 +470,6 @@ summary:focus-visible {
 	display: none;
 }
 
-.media-placeholder {
-	position: relative;
-	display: flex;
-	min-width: 0;
-	min-height: 180px;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-	gap: 7px;
-	overflow: hidden;
-	border: 1px dashed rgb(35 35 33 / 27%);
-	background-color: #e8e1d6;
-	color: #514c44;
-	text-align: center;
-}
-
-.media-placeholder::before,
-.media-placeholder::after {
-	position: absolute;
-	width: min(42%, 190px);
-	border: 1px solid rgb(76 70 61 / 10%);
-	border-radius: 50%;
-	content: '';
-	aspect-ratio: 1;
-	pointer-events: none;
-}
-
-.media-placeholder::before {
-	transform: translate(-30%, 22%);
-}
-
-.media-placeholder::after {
-	transform: translate(30%, 22%);
-}
-
-.media-placeholder--sand {
-	background-color: #eee7dc;
-}
-
-.media-placeholder--olive {
-	background-color: #e2e4d8;
-}
-
-.media-placeholder--clay {
-	background-color: #eee0d5;
-}
-
-.media-placeholder--stone {
-	background-color: #e2e7e5;
-}
-
-.media-placeholder__mark,
-.media-placeholder__caption,
-.media-placeholder__label {
-	position: relative;
-	z-index: 1;
-}
-
-.media-placeholder__mark {
-	display: grid;
-	width: 32px;
-	height: 32px;
-	place-items: center;
-	border: 1px solid rgb(35 35 33 / 35%);
-	border-radius: 50%;
-	font-size: 20px;
-	font-weight: 400;
-	line-height: 1;
-}
-
-.media-placeholder__caption {
-	font-size: 10px;
-	font-weight: 700;
-	letter-spacing: 0.09em;
-	text-transform: uppercase;
-}
-
-.media-placeholder__label {
-	font-size: 12px;
-}
-
 .identity-strip {
 	min-height: 120px;
 	background: var(--color-sand);
@@ -667,6 +586,7 @@ summary:focus-visible {
 .architecture__photo {
 	min-height: 0;
 	height: 480px;
+	overflow: hidden;
 	border-radius: 16px;
 }
 
@@ -833,6 +753,8 @@ summary:focus-visible {
 	border-radius: 12px;
 }
 
+.architecture__photo .home-photo,
+.hostel-experience__media .home-photo,
 .gallery-grid__item .home-photo {
 	height: 100%;
 }
@@ -848,16 +770,67 @@ summary:focus-visible {
 	}
 
 	.spaces .space-card:hover {
-  outline-color: #d37643;
-  box-shadow: 0 12px 30px rgb(45 38 29 / 14%);
-  transform: translateY(-3px);
-}
+		outline-color: #d37643;
+		box-shadow: 0 12px 30px rgb(45 38 29 / 14%);
+		transform: translateY(-3px);
+	}
 
+	.gallery-grid__item {
+		outline: 1px solid transparent;
+		transition: outline-color 250ms ease, box-shadow 250ms ease;
+	}
+
+	.gallery-grid__item:first-child {
+		--gallery-accent: #79a9c8;
+	}
+
+	.gallery-grid__item:nth-child(2) {
+		--gallery-accent: #477a4d;
+	}
+
+	.gallery-grid__item:nth-child(3) {
+		--gallery-accent: #7196a8;
+	}
+
+	.gallery-grid__item:nth-child(4) {
+		--gallery-accent: #c6a16a;
+	}
+
+	.gallery-grid__item:hover {
+		outline-color: var(--gallery-accent);
+		box-shadow:
+			0 8px 20px color-mix(in srgb, var(--gallery-accent) 22%, transparent),
+			0 22px 48px color-mix(in srgb, var(--gallery-accent) 42%, transparent);
+	}
+
+	.architecture__photo[data-reveal] {
+		outline: 1px solid transparent;
+		transition:
+			opacity 560ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+			outline-color 250ms ease,
+			box-shadow 250ms ease;
+	}
+
+	.architecture__photo:hover {
+		outline-color: #3f6546;
+		box-shadow:
+			0 8px 20px rgb(63 101 70 / 22%),
+			0 22px 48px rgb(63 101 70 / 42%);
+	}
+
+	.carousel-photo > img,
+	.architecture__photo .home-photo,
+	.hostel-experience__media .home-photo,
+	.sleepover .activity-image-placeholder img,
 	.gallery-grid__item .home-photo,
 	.human-experience__media .home-photo {
 		transition: transform 280ms ease;
 	}
 
+	.carousel-photo:hover > img,
+	.architecture__photo:hover .home-photo,
+	.hostel-experience__media:hover .home-photo,
+	.sleepover .activity-image-placeholder:hover img,
 	.gallery-grid__item:hover .home-photo,
 	.human-experience__media:hover .home-photo {
 		transform: scale(1.025);
@@ -957,8 +930,7 @@ summary:focus-visible {
 	text-transform: uppercase;
 }
 
-.footer-group a,
-.footer-group__placeholder {
+.footer-group a {
 	color: rgb(255 255 255 / 78%);
 	font-size: 14px;
 	line-height: 1.4;
@@ -966,7 +938,9 @@ summary:focus-visible {
 }
 
 .footer-group a {
-	transition: color 180ms ease, opacity 180ms ease;
+	transition:
+		color 180ms ease,
+		opacity 180ms ease;
 }
 
 .footer-group a:active {
@@ -1002,7 +976,8 @@ summary:focus-visible {
 	display: contents;
 }
 
-:is(.site-footer__contact, .site-footer__reservations) .site-footer__contact-button {
+:is(.site-footer__contact, .site-footer__reservations)
+	.site-footer__contact-button {
 	display: inline-flex;
 	width: min(100%, 164px);
 	min-height: 40px;
@@ -1040,6 +1015,11 @@ summary:focus-visible {
 	cursor: pointer;
 }
 
+.site-footer__contact-button--directBooking {
+	--contact-fill: #2f7d5b;
+	--contact-ink: #fff;
+}
+
 .site-footer__contact-button--booking {
 	--contact-fill: #2874c6;
 	--contact-ink: #fff;
@@ -1066,14 +1046,16 @@ summary:focus-visible {
 	--contact-fill: #1469d0;
 	--contact-ink: #fff;
 }
-.site-footer__contact .site-footer__contact-button:is(:hover, :focus-visible, :active),
+.site-footer__contact
+	.site-footer__contact-button:is(:hover, :focus-visible, :active),
 .site-footer__reservations a:is(:hover, :focus-visible, :active) {
 	border-color: var(--contact-fill);
 	background-color: var(--contact-fill);
 	color: var(--contact-ink);
 }
 
-:is(.site-footer__contact, .site-footer__reservations) .site-footer__contact-button:focus-visible {
+:is(.site-footer__contact, .site-footer__reservations)
+	.site-footer__contact-button:focus-visible {
 	outline: 2px solid #fff;
 	outline-offset: 3px;
 }
@@ -1086,7 +1068,8 @@ summary:focus-visible {
 	opacity: 0.78;
 }
 
-:is(.site-footer__contact, .site-footer__reservations) .site-footer__contact-button:active {
+:is(.site-footer__contact, .site-footer__reservations)
+	.site-footer__contact-button:active {
 	opacity: 0.75;
 }
 
@@ -1173,7 +1156,8 @@ summary:focus-visible {
 		max-width: 100%;
 		gap: 5px;
 	}
-	:is(.site-footer__contact, .site-footer__reservations) .site-footer__contact-button {
+	:is(.site-footer__contact, .site-footer__reservations)
+		.site-footer__contact-button {
 		width: auto;
 		padding-inline: 0;
 		border-width: 0;
@@ -1206,9 +1190,11 @@ summary:focus-visible {
 	.site-footer__reservations a:is(:hover, :focus-visible, :active) {
 		background-color: transparent;
 	}
-	.site-footer__contact .site-footer__contact-button:is(:hover, :focus-visible, :active)
+	.site-footer__contact
+		.site-footer__contact-button:is(:hover, :focus-visible, :active)
 		.site-footer__contact-content::before,
-	.site-footer__reservations a:is(:hover, :focus-visible, :active)
+	.site-footer__reservations
+		a:is(:hover, :focus-visible, :active)
 		.site-footer__contact-content::before {
 		background-color: var(--contact-fill);
 	}
@@ -1250,7 +1236,9 @@ summary:focus-visible {
 		background: rgb(255 255 255 / 8%);
 		color: #fff;
 		cursor: pointer;
-		transition: background-color 180ms ease, transform 180ms ease;
+		transition:
+			background-color 180ms ease,
+			transform 180ms ease;
 	}
 	.mobile-nav__trigger:hover,
 	.mobile-nav__trigger[aria-expanded='true'],
@@ -1653,8 +1641,7 @@ summary:focus-visible {
 	.site-footer__contact-label {
 		display: none;
 	}
-	.footer-group a,
-	.footer-group__placeholder {
+	.footer-group a {
 		font-size: 13px;
 	}
 	.site-footer__bottom {
