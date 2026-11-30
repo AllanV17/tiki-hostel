@@ -2,7 +2,7 @@
 
 ## Descripción del proyecto
 
-Sitio informativo y promocional de Tiki Hostel Ometepe. Presenta el alojamiento, sus espacios, actividades y vías de contacto en español e inglés. La versión actual no tiene reservas ni pagos propios, autenticación, base de datos, backend o API; las opciones de contacto y reserva previstas dependen de destinos externos que aún requieren confirmación.
+Sitio informativo y promocional de Tiki Hostel Ometepe. Presenta el alojamiento, sus espacios, actividades y vías de contacto en español e inglés. La versión actual no tiene reservas ni pagos propios, autenticación, base de datos, backend o API; el footer enlaza a Booking.com y Hostelworld. Las consultas y reservas directas abren WhatsApp con un mensaje en el idioma de la página.
 
 ## Tecnologías
 
@@ -26,12 +26,12 @@ Fraunces y Manrope se sirven localmente desde `public/fonts/fonts.css`, enlazada
 
 El español es el idioma predeterminado. Las páginas equivalentes en inglés están bajo `/en/`:
 
-| Página | Español | Inglés |
-| --- | --- | --- |
-| Inicio | `/` | `/en/` |
-| Hostal | `/hostal/` | `/en/hostal/` |
+| Página      | Español         | Inglés             |
+| ----------- | --------------- | ------------------ |
+| Inicio      | `/`             | `/en/`             |
+| Hostal      | `/hostal/`      | `/en/hostal/`      |
 | Actividades | `/actividades/` | `/en/actividades/` |
-| Contacto | `/contacto/` | `/en/contacto/` |
+| Contacto    | `/contacto/`    | `/en/contacto/`    |
 
 `src/i18n/routes.ts` genera los enlaces localizados y permite cambiar de idioma conservando la página equivalente. Las rutas de la tabla son relativas al `base` de Astro; en el despliegue actual llevan el prefijo `/tiki-hostel`.
 
@@ -48,6 +48,8 @@ npm run dev -- --background
 
 El servidor en segundo plano se gestiona con `npm run astro -- dev status`, `npm run astro -- dev logs` y `npm run astro -- dev stop`. Los demás scripts disponibles en `package.json` son `npm run check` (comprobación de tipos de Astro y TypeScript), `npm run build` (compilación de producción), `npm run preview` (vista previa de la compilación) y `npm run astro -- <comando>` (CLI de Astro).
 
+Para formatear un archivo en VS Code, instala las extensiones recomendadas del proyecto y ejecuta **Format Document With… → Prettier**. La extensión utiliza Prettier y el complemento de Astro instalados por `npm ci`.
+
 ## Compilación y despliegue
 
 `npm run build` genera el sitio estático en `dist/`. `astro.config.mjs` establece `site: 'https://allanv17.github.io'` y `base: '/tiki-hostel'` para GitHub Pages. Los enlaces internos deben pasar por las funciones de rutas localizadas o por `withBase` para conservar ese prefijo; el layout lo considera también al generar URLs canónicas y `hreflang`.
@@ -56,7 +58,7 @@ El flujo `.github/workflows/deploy.yml` ejecuta `npm run check` antes de `npm ru
 
 ## Página 404
 
-`src/pages/404.astro` genera `dist/404.html`, que GitHub Pages sirve para rutas inexistentes bajo el proyecto. Reutiliza el layout, header y footer; ninguna sección de navegación queda activa y el CTA del header apunta a Contacto en el idioma correspondiente.
+`src/pages/404.astro` genera `dist/404.html`, que GitHub Pages sirve para rutas inexistentes bajo el proyecto. Reutiliza el layout, header y footer; ninguna sección de navegación queda activa y el CTA de consulta abre WhatsApp en el idioma correspondiente.
 
 El HTML contiene español visible y una plantilla inglesa inerte. `src/scripts/not-found.ts` selecciona inglés si la ruta solicitada, tras retirar `base`, comienza por el segmento `/en`; las demás rutas muestran español. La selección se realiza en la carga inicial y antes del intercambio de documento de `ClientRouter`. Los controles ES/EN enlazan a la ruta fallida equivalente, conservando búsqueda y fragmento, sin redirigir automáticamente al inicio. Las preferencias guardadas no sustituyen el idioma de la URL ni abren la sugerencia de idioma en esta página.
 
@@ -95,7 +97,7 @@ Las pruebas se ejecutan con `node --test tests/*.test.mjs`. La prueba de indexac
 
 **Implementado en el repositorio:** cuatro páginas por idioma, navegación y cambio de idioma, metadatos SEO básicos, diseño adaptable, carruseles y efectos de aparición. Hay fotografías locales junto con imágenes y textos marcados como provisionales.
 
-**Pendiente de confirmación:** textos y afirmaciones comerciales, parte de la fotografía, datos prácticos y enlaces externos de contacto, mapa, redes sociales y plataformas de reserva. Los componentes y diccionarios muestran marcadores o destinos temporales para estos casos; su presencia no implica aprobación del contenido ni disponibilidad de la acción. Las URL y los datos finales deben confirmarse antes de sustituirlos.
+**Pendiente de confirmación:** textos y afirmaciones comerciales, parte de la fotografía, datos prácticos y enlaces externos de contacto, mapa, redes sociales. Los componentes y diccionarios muestran marcadores o destinos temporales para estos casos; su presencia no implica aprobación del contenido ni disponibilidad de la acción. Las URL y los datos finales deben confirmarse antes de sustituirlos.
 
 Información práctica utiliza el enlace de Google Maps confirmado para Tiki Hostel Ometepe; los horarios exactos de check-in y check-out y las políticas comerciales siguen pendientes de confirmación. El mapa de Contacto y los demás destinos provisionales conservan su estado pendiente.
 
@@ -105,10 +107,10 @@ Información práctica utiliza el enlace de Google Maps confirmado para Tiki Hos
 
 ### Actividades: estructura y pendientes
 
-Actividades ES/EN conserva su hero y utiliza tres tarjetas de experiencias, un bloque destacado de Maderas, la galería experimental «Momentos en el camino» y un cierre enlazado a Contacto en el idioma actual. No presenta alquileres o condiciones provisionales.
+Actividades ES/EN conserva su hero y utiliza tres tarjetas de experiencias, un bloque destacado de Maderas, la galería experimental «Momentos en el camino» y un botón de WhatsApp para consultar actividades en el idioma actual. No presenta alquileres o condiciones provisionales.
 
-Las tres tarjetas conservan sus fotografías actuales de kayak, paseo a caballo y senderismo, de proporción 4:5. La imagen de Maderas de 4:3 sigue siendo un espacio decorativo pendiente. `ActivityImagePlaceholder.astro` admite `src` (imagen local importada) y `alt` descriptivo; asignarlos conserva las dimensiones y el recorte con `object-fit: cover`.
+Las tres tarjetas conservan sus fotografías actuales de kayak, paseo a caballo y senderismo, de proporción 4:5. El bloque de Maderas muestra una vista aérea de la laguna del cráter, con encuadre 4:3 en escritorio y 16:9 en móvil.
 
 La galería experimental incorpora nueve fotografías locales en `src/assets/activities/moments/`, procesadas por `astro:assets` con variantes WebP responsive y textos alternativos ES/EN. Conserva los encuadres con anchos proporcionales y alturas de 420 px en escritorio y 340 px en tablet. En móvil limita la altura a 340 px o el 65 % de la pantalla, y el ancho al contenedor menos 28 px, sin bandas ni recortes. `src/scripts/activities-gallery.ts` controla exclusivamente esta sección: las flechas avanzan según las posiciones reales de las fotos y la barra refleja la distancia recorrida hasta el extremo final. Reutiliza los estilos de controles existentes sin modificar los carruseles de Hostal. La selección y la composición siguen pendientes de aprobación definitiva.
 
-Pendientes comerciales conservados internamente: rutas, horarios y disponibilidad de kayak; ruta y guía del paseo a caballo; nivel, duración y condiciones del senderismo; relato real de Maderas, guía, preparativos para dormir, comida, agua, transporte, duración, dificultad, punto de encuentro y qué llevar; posible experiencia complementaria; existencia y condiciones de alquiler de scooter, cuatrimoto y bicicleta. Ninguno de estos datos constituye una prestación confirmada. Los destinos externos de contacto siguen pendientes; el CTA de Actividades utiliza la ruta existente de Contacto.
+Pendientes comerciales conservados internamente: rutas, horarios y disponibilidad de kayak; ruta y guía del paseo a caballo; nivel, duración y condiciones del senderismo; relato real de Maderas, guía, preparativos para dormir, comida, agua, transporte, duración, dificultad, punto de encuentro y qué llevar; posible experiencia complementaria; existencia y condiciones de alquiler de scooter, cuatrimoto y bicicleta. Ninguno de estos datos constituye una prestación confirmada.

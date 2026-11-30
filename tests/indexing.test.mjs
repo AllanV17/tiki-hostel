@@ -70,7 +70,9 @@ function build(value) {
 		if (route === '/contacto/' || route === '/en/contacto/') {
 			const section = html.match(/<section\b[^>]*id="ubicacion"[^>]*>([\s\S]*?)<\/section>/)[1];
 			assert.ok(section.includes(location), route);
-			assert.doesNotMatch(section, /santa\s+cruz/i);
+			assert.ok(section.includes(english
+				? 'Playa Santa Cruz, 125 meters north of Hotel Istiam.'
+				: 'Playa Santa Cruz, 125 metros al norte del Hotel Istiam.'), route);
 			assert.doesNotMatch(html.match(/<meta name="description" content="([^"]*)"/)[1], /santa\s+cruz/i);
 		}
 		const social = [...html.matchAll(/<meta\b[^>]*property="(og:[^"]+)"[^>]*content="([^"]*)"[^>]*>/g)];

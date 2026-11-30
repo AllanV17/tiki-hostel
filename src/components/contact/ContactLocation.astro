@@ -18,14 +18,14 @@ const { content } = Astro.props;
 	</div>
 	<div class="contact-location__details" data-reveal-stagger>
 		<div data-reveal="up">
-			<h3 class="contact-location__heading">
-				<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-					<path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z" />
-					<circle cx="12" cy="10" r="3" />
-				</svg>
-				{content.contact.location.generalLabel}
-			</h3>
-			<p>{content.contact.location.general}</p>
+			<h3 class="contact-location__heading">{content.contact.location.generalLabel}</h3>
+			<dl class="contact-location__address">
+				<dt>{content.contact.location.addressLabel}</dt>
+				<dd>
+					<strong>{content.contact.location.address}</strong><br />
+					{content.contact.location.general}
+				</dd>
+			</dl>
 			<p>{content.contact.location.surroundings}</p>
 		</div>
 		<div data-reveal="up">

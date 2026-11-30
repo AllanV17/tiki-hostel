@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { getWhatsAppUrl } from '../src/config/external-links.ts';
 
 for (const language of ['es', 'en']) {
 	test(`activities ${language}: editorial structure, decorative spaces and localized contact`, () => {
@@ -19,7 +20,8 @@ for (const language of ['es', 'en']) {
 		assert.equal(spaces.filter(([, , inner]) => /<img\b/.test(inner)).length, 4, 'activity cards and Maderas have photographs');
 		assert.equal((main.match(/<img\b/g) || []).length, 14, 'hero, three activity cards, Maderas and nine gallery photographs');
 		const maderas = main.match(/<section\b[^>]*aria-labelledby="sleepover-title"[\s\S]*?<\/section>/)[0];
-		const copy = JSON.parse(readFileSync(new URL(`../src/i18n/${language}.json`, import.meta.url), 'utf8')).activities.sleepover;
+		const content = JSON.parse(readFileSync(new URL(`../src/i18n/${language}.json`, import.meta.url), 'utf8'));
+		const copy = content.activities.sleepover;
 		for (const text of Object.values(copy)) assert.ok(maderas.includes(text));
 		assert.match(maderas, /src="[^"]*volcan-maderas-laguna-crater-vista-aerea[^\"]*\.webp"/);
 		assert.match(maderas, /srcset="[^"]+"/);
@@ -46,6 +48,9 @@ for (const language of ['es', 'en']) {
 		assert.match(gallery, /tabindex="0"/);
 		assert.equal((gallery.match(/<button\b[^>]*aria-label="[^"]+"/g) || []).length, 2);
 		assert.doesNotMatch(main, /data-carousel|data-link-placeholder|por confirmar|provisional|coming soon|to be confirmed/i);
-		assert.match(main, new RegExp(`href="/tiki-hostel/${prefix}contacto/"`));
+		const button = main.match(/<section\b[^>]*id="consulta-actividades"[\s\S]*?<a\b([^>]+)>/)[1];
+		assert.ok(button.includes(`href="${getWhatsAppUrl(content.shared.whatsappMessages.activities)}"`));
+		assert.match(button, /target="_blank"/);
+		assert.match(button, /rel="noopener noreferrer"/);
 	});
 }

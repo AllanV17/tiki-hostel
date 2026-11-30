@@ -41,7 +41,8 @@ const { content } = Astro.props;
 						width="20"
 						height="20"
 						alt=""
-					/>{content.home.architecture.features[0]}
+					/>
+					{content.home.architecture.features[0]}
 				</li>
 				<li>
 					<img
@@ -50,22 +51,24 @@ const { content } = Astro.props;
 						width="20"
 						height="20"
 						alt=""
-					/>{content.home.architecture.features[1]}
+					/>
+					{content.home.architecture.features[1]}
 				</li>
 			</ul>
 		</div>
 
 		<div class="architecture__visual">
-			<Image
-				src={architectureImage}
-				format={architectureImage.format}
-				widths={[480, 768, 1024]}
-				sizes="(max-width: 820px) 100vw, 50vw"
-				alt={content.home.architecture.imageAlt}
-				class="home-photo architecture__photo"
-				loading="lazy"
-				data-reveal="in"
-			/>
+			<div class="architecture__photo" data-reveal="in">
+				<Image
+					src={architectureImage}
+					format="webp"
+					widths={[480, 768, 1024]}
+					sizes="auto, (max-width: 820px) 100vw, 50vw"
+					alt={content.home.architecture.imageAlt}
+					class="home-photo"
+					loading="lazy"
+				/>
+			</div>
 			<div class="architecture__caption" data-reveal="up">
 				<blockquote class="provisional-copy">
 					<p>{content.home.architecture.quote}</p>

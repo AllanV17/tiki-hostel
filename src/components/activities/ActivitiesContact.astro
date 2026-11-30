@@ -1,8 +1,8 @@
 ---
-import type { SiteContent, Language } from '../../i18n';
-import { getLocalizedHref } from '../../i18n/routes';
-interface Props { content: SiteContent; language: Language; }
-const { content, language } = Astro.props;
+import type { SiteContent } from '../../i18n';
+import { getWhatsAppUrl } from '../../config/external-links';
+interface Props { content: SiteContent; }
+const { content } = Astro.props;
 ---
 
 <section class="activities-contact" id="consulta-actividades" aria-labelledby="activities-contact-title">
@@ -11,7 +11,7 @@ const { content, language } = Astro.props;
 		<h2 id="activities-contact-title" data-reveal="up">{content.activities.contact.title}</h2>
 		<p data-reveal="up">{content.activities.contact.description}</p>
 		<div class="activities-contact__actions">
-			<a class="button" href={getLocalizedHref('contact', language)}>{content.activities.contact.button}</a>
+			<a class="button" href={getWhatsAppUrl(content.shared.whatsappMessages.activities)} target="_blank" rel="noopener noreferrer">{content.activities.contact.button}</a>
 		</div>
 	</div>
 </section>

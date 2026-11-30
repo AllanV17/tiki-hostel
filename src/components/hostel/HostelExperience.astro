@@ -15,14 +15,23 @@ const { content, language } = Astro.props;
 			<p class="hostel-eyebrow">{content.hostel.experience.eyebrow}</p>
 			<h2 id="hostel-experience-title">{content.hostel.experience.title}</h2>
 		</header>
-		<Image
-			src={experiencePhoto}
-			alt={language === 'es' ? 'Grupo de viajeros reunido junto al agua al atardecer' : 'Group of travelers gathered by the water at sunset'}
-			class="hostel-experience__image"
-			format="jpeg"
-			loading="lazy"
-			data-reveal="in"
-		/>
-		<p class="hostel-experience__body" data-reveal="up">{content.hostel.experience.description}</p>
+		<div class="hostel-experience__media" data-reveal="in">
+			<Image
+				src={experiencePhoto}
+				alt={
+					language === 'es'
+						? 'Grupo de viajeros reunido junto al agua al atardecer'
+						: 'Group of travelers gathered by the water at sunset'
+				}
+				class="home-photo"
+				format="webp"
+				widths={[400, 640, 768, 1200]}
+				sizes="auto, 100vw"
+				loading="lazy"
+			/>
+		</div>
+		<p class="hostel-experience__body" data-reveal="up">
+			{content.hostel.experience.description}
+		</p>
 	</div>
 </section>

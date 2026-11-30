@@ -2,7 +2,7 @@
 
 Tiki Hostel Ometepe es un sitio web informativo y promocional para un hostal ubicado en la Isla de Ometepe, Rivas, Nicaragua. Presenta el hostal, sus alojamientos, espacios, servicios, actividades, fotografías e información útil.
 
-Los enlaces de contacto y reserva dirigirán a WhatsApp, redes sociales, Booking y Airbnb según corresponda, una vez confirmados sus destinos.
+Los enlaces de contacto y reserva dirigirán a WhatsApp, redes sociales, Booking y Hostelworld según corresponda, una vez confirmados sus destinos.
 
 Esta versión no incluye ni implementará un sistema propio de reservas, pagos, autenticación, gestión de usuarios, base de datos, backend ni API.
 

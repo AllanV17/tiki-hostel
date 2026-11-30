@@ -6,7 +6,11 @@ import horsebackImage from '../../assets/activities/tarjeta-paseo-a-caballo.png'
 import hikingImage from '../../assets/activities/tarjeta-senderismo.png';
 interface Props { content: SiteContent; }
 const { content } = Astro.props;
-const images = [kayakImage, horsebackImage, hikingImage];
+const cards = [
+	{ image: kayakImage, variant: 'kayak' },
+	{ image: horsebackImage, variant: 'horseback' },
+	{ image: hikingImage, variant: 'hiking' },
+];
 ---
 
 <section class="activities-routes activities-container" aria-labelledby="activities-routes-title">
@@ -19,8 +23,8 @@ const images = [kayakImage, horsebackImage, hikingImage];
 	</div>
 	<div class="activities-routes__grid" data-reveal-stagger>
 		{content.activities.routes.items.map((activity, index) => (
-			<article class:list={['activity-card', { 'activity-card--kayak': index === 0 }]} data-reveal="up">
-				<ActivityImagePlaceholder src={images[index]} alt={activity.imageAlt} />
+			<article class={`activity-card activity-card--${cards[index].variant}`} data-reveal="up">
+				<ActivityImagePlaceholder src={cards[index].image} alt={activity.imageAlt} />
 				<div class="activity-card__copy">
 					<p class="activities-eyebrow">{activity.category}</p>
 					<h3>{activity.title}</h3>

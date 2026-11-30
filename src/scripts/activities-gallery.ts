@@ -10,7 +10,7 @@ export function initActivitiesGallery() {
 	const root = document.querySelector<HTMLElement>('[data-moments]');
 	if (!root) return;
 	const track = root.querySelector<HTMLElement>('.moments__track')!;
-	const photos = [...track.querySelectorAll<HTMLImageElement>('img')];
+	const slides = [...track.querySelectorAll<HTMLElement>('.moments__slide')];
 	const previous = root.querySelector<HTMLButtonElement>('[data-moments-previous]')!;
 	const next = root.querySelector<HTMLButtonElement>('[data-moments-next]')!;
 	const progress = root.querySelector<HTMLElement>('[role="progressbar"]')!;
@@ -40,7 +40,7 @@ export function initActivitiesGallery() {
 
 	function move(direction: number) {
 		const max = maxScroll();
-		const stops = [...new Set([0, ...photos.map((photo) => Math.min(photo.offsetLeft, max)), max])].sort((a, b) => a - b);
+		const stops = [...new Set([0, ...slides.map((slide) => Math.min(slide.offsetLeft, max)), max])].sort((a, b) => a - b);
 		const current = requested ?? track.scrollLeft;
 		const target = direction > 0
 			? stops.find((stop) => stop > current + 1) ?? max
