@@ -2,7 +2,9 @@
 import type { SiteContent } from '../../i18n';
 import { Image } from 'astro:assets';
 import maderasImage from '../../assets/activities/volcan-maderas-laguna-crater-vista-aerea.png';
-interface Props { content: SiteContent; }
+interface Props {
+	content: SiteContent;
+}
 const { content } = Astro.props;
 ---
 

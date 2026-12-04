@@ -9,7 +9,13 @@ interface Props {
 	suggestLanguage?: boolean;
 }
 
-const { content, language, esHref, enHref, suggestLanguage = true } = Astro.props;
+const {
+	content,
+	language,
+	esHref,
+	enHref,
+	suggestLanguage = true,
+} = Astro.props;
 // The browser-language prompt is intentionally English, even on the Spanish page.
 const prompt = getContent('en').shared.language;
 ---
@@ -36,14 +42,18 @@ const prompt = getContent('en').shared.language;
 				href={enHref}
 				lang="en"
 				data-language-choice="en"
-				data-language-prompt>{prompt.english}</a
+				data-language-prompt
 			>
+				{prompt.english}
+			</a>
 			<a
 				class="language-dialog__secondary"
 				href={esHref}
 				data-language-choice="es"
-				data-language-prompt>{prompt.continueSpanish}</a
+				data-language-prompt
 			>
+				{prompt.continueSpanish}
+			</a>
 		</div>
 	</dialog>
 	<div
@@ -54,179 +64,221 @@ const prompt = getContent('en').shared.language;
 		data-language-toast
 		data-message={content.shared.language.toast}
 		hidden
-	>
-	</div>
+	></div>
 </div>
 
 <script>
-let languageListeners: AbortController | undefined;
-let initializedRoot: Element | null | undefined;
-// Dismissing the prompt is not a language choice; keep it only for this document.
-let languagePromptDismissed = false;
-function initializeLanguagePage() {
-	const root = document.querySelector<HTMLElement>('[data-language-experience]');
-	if (root === initializedRoot) return;
-	initializedRoot = root;
-	languageListeners?.abort();
-	const signal = (languageListeners = new AbortController()).signal;
-	const dialog = root?.querySelector<HTMLDialogElement>(
-		'[data-language-dialog]',
-	);
-	const toast = root?.querySelector<HTMLElement>('[data-language-toast]');
-	const switcher = document.querySelector<HTMLElement>(
-		'[data-language-switcher]',
-	);
-	const trigger = switcher?.querySelector<HTMLButtonElement>(
-		'[data-language-trigger]',
-	);
-	const menu = switcher?.querySelector<HTMLElement>('[data-language-menu]');
-	const currentLanguage = root?.dataset.language;
-	const preferenceKey = 'tiki-hostel:language-preference';
-	const toastKey = 'tiki-hostel:language-toast-pending';
+	let languageListeners: AbortController | undefined;
+	let initializedRoot: Element | null | undefined;
+	// Dismissing the prompt is not a language choice; keep it only for this document.
+	let languagePromptDismissed = false;
+	function initializeLanguagePage() {
+		const root = document.querySelector<HTMLElement>(
+			'[data-language-experience]',
+		);
+		if (root === initializedRoot) return;
+		initializedRoot = root;
+		languageListeners?.abort();
+		const signal = (languageListeners = new AbortController()).signal;
+		const dialog = root?.querySelector<HTMLDialogElement>(
+			'[data-language-dialog]',
+		);
+		const toast = root?.querySelector<HTMLElement>('[data-language-toast]');
+		const switcher = document.querySelector<HTMLElement>(
+			'[data-language-switcher]',
+		);
+		const trigger = switcher?.querySelector<HTMLButtonElement>(
+			'[data-language-trigger]',
+		);
+		const menu = switcher?.querySelector<HTMLElement>('[data-language-menu]');
+		const currentLanguage = root?.dataset.language;
+		const preferenceKey = 'tiki-hostel:language-preference';
+		const toastKey = 'tiki-hostel:language-toast-pending';
 
-	// Storage may be blocked, so language links must remain usable without it.
-	function readStored(key: string, session = false): string | null {
-		try {
-			return (session ? sessionStorage : localStorage).getItem(key);
-		} catch {
-			return null;
+		// Storage may be blocked, so language links must remain usable without it.
+		function readStored(key: string, session = false): string | null {
+			try {
+				return (session ? sessionStorage : localStorage).getItem(key);
+			} catch {
+				return null;
+			}
 		}
-	}
 
-	function writeStored(key: string, value: string, session = false): boolean {
-		try {
-			(session ? sessionStorage : localStorage).setItem(key, value);
-			return true;
-		} catch {
-			return false;
+		function writeStored(key: string, value: string, session = false): boolean {
+			try {
+				(session ? sessionStorage : localStorage).setItem(key, value);
+				return true;
+			} catch {
+				return false;
+			}
 		}
-	}
 
-	function takeStored(key: string, session = false): string | null {
-		try {
-			const storage = session ? sessionStorage : localStorage;
-			const value = storage.getItem(key);
-			storage.removeItem(key);
-			return value;
-		} catch {
-			return null;
+		function takeStored(key: string, session = false): string | null {
+			try {
+				const storage = session ? sessionStorage : localStorage;
+				const value = storage.getItem(key);
+				storage.removeItem(key);
+				return value;
+			} catch {
+				return null;
+			}
 		}
-	}
 
-	function preference(): 'es' | 'en' | null {
-		// A persistent choice takes priority; session storage is the fallback.
-		const saved = readStored(preferenceKey) ?? readStored(preferenceKey, true);
-		return saved === 'es' || saved === 'en' ? saved : null;
-	}
-
-	function closeMenu(returnFocus = false) {
-		if (!menu || !trigger) return;
-		menu.hidden = true;
-		trigger.setAttribute('aria-expanded', 'false');
-		if (returnFocus) trigger.focus();
-	}
-
-	function showToast() {
-		if (!toast) return;
-		toast.hidden = false;
-		toast.textContent = toast.dataset.message ?? '';
-		window.setTimeout(() => {
-			toast.hidden = true;
-			toast.textContent = '';
-		}, 5000);
-	}
-
-	function focusAfterDialog() {
-		const focusTarget = window.matchMedia('(max-width: 820px)').matches
-			? document.querySelector<HTMLElement>('[data-mobile-nav-trigger]')
-			: trigger;
-		focusTarget?.focus();
-	}
-
-	trigger?.addEventListener('click', () => {
-		if (!menu) return;
-		const opening = menu.hidden;
-		menu.hidden = !opening;
-		trigger.setAttribute('aria-expanded', String(opening));
-		if (opening) menu.querySelector<HTMLAnchorElement>('a')?.focus();
-	}, { signal });
-
-	// Dismiss the desktop picker without trapping pointer or keyboard focus.
-	document.addEventListener('pointerdown', (event) => {
-		if (switcher && !switcher.contains(event.target as Node)) closeMenu();
-	}, { signal });
-
-	document.addEventListener('keydown', (event) => {
-		if (event.key === 'Escape' && menu && !menu.hidden && !dialog?.open) {
-			event.preventDefault();
-			closeMenu(true);
+		function preference(): 'es' | 'en' | null {
+			// A persistent choice takes priority; session storage is the fallback.
+			const saved =
+				readStored(preferenceKey) ?? readStored(preferenceKey, true);
+			return saved === 'es' || saved === 'en' ? saved : null;
 		}
-	}, { signal });
 
-	switcher?.addEventListener('focusout', () => {
-		window.requestAnimationFrame(() => {
-			if (switcher && !switcher.contains(document.activeElement)) closeMenu();
+		function closeMenu(returnFocus = false) {
+			if (!menu || !trigger) return;
+			menu.hidden = true;
+			trigger.setAttribute('aria-expanded', 'false');
+			if (returnFocus) trigger.focus();
+		}
+
+		let toastTimer: number | undefined;
+		signal.addEventListener('abort', () => window.clearTimeout(toastTimer), {
+			once: true,
 		});
-	}, { signal });
+		function showToast() {
+			if (!toast) return;
+			toast.hidden = false;
+			toast.textContent = toast.dataset.message ?? '';
+			window.clearTimeout(toastTimer);
+			toastTimer = window.setTimeout(() => {
+				toast.hidden = true;
+				toast.textContent = '';
+			}, 5000);
+		}
 
-	dialog?.addEventListener('cancel', (event) => {
-		event.preventDefault();
-		languagePromptDismissed = true;
-		dialog.close();
-		focusAfterDialog();
-	}, { signal });
+		function focusAfterDialog() {
+			const focusTarget = window.matchMedia('(max-width: 820px)').matches
+				? document.querySelector<HTMLElement>('[data-mobile-nav-trigger]')
+				: trigger;
+			focusTarget?.focus();
+		}
 
-	document
-		.querySelectorAll<HTMLAnchorElement>('[data-language-choice]')
-		.forEach((link) => {
-			link.addEventListener('click', (event) => {
-				const chosen = link.dataset.languageChoice;
-				if (chosen !== 'es' && chosen !== 'en') return;
-				if (!writeStored(preferenceKey, chosen))
-					writeStored(preferenceKey, chosen, true);
-				const fromDialog = link.hasAttribute('data-language-prompt');
-				if (fromDialog) {
-					// Carry the confirmation toast to the destination language page.
-					writeStored(toastKey, '1', true);
-					dialog?.close();
-				}
-				closeMenu();
-				if (chosen === currentLanguage) {
+		trigger?.addEventListener(
+			'click',
+			() => {
+				if (!menu) return;
+				const opening = menu.hidden;
+				menu.hidden = !opening;
+				trigger.setAttribute('aria-expanded', String(opening));
+				if (opening) menu.querySelector<HTMLAnchorElement>('a')?.focus();
+			},
+			{ signal },
+		);
+
+		// Dismiss the desktop picker without trapping pointer or keyboard focus.
+		document.addEventListener(
+			'pointerdown',
+			(event) => {
+				if (switcher && !switcher.contains(event.target as Node)) closeMenu();
+			},
+			{ signal },
+		);
+
+		document.addEventListener(
+			'keydown',
+			(event) => {
+				if (event.key === 'Escape' && menu && !menu.hidden && !dialog?.open) {
 					event.preventDefault();
-					if (fromDialog) {
-						takeStored(toastKey, true);
-						focusAfterDialog();
-						showToast();
-					} else if (link.closest('[data-language-switcher]')) {
-						trigger?.focus();
-					}
+					closeMenu(true);
 				}
-			}, { signal });
-		});
+			},
+			{ signal },
+		);
 
-	function initializeLanguageExperience() {
-		// A saved choice suppresses the prompt without overriding an explicit URL.
-		const saved = preference();
-		const pendingSessionToast = takeStored(toastKey, true);
-		// Discard persistent toast flags left by older versions.
-		takeStored(toastKey);
-		if (pendingSessionToast === '1') showToast();
-		if (saved || languagePromptDismissed || !dialog || root?.dataset.suggestLanguage === 'false') return;
-		const primary = navigator.languages?.[0] || navigator.language || '';
-		if (!dialog.open && /^en(?:-|$)/i.test(primary)) {
-			dialog.showModal();
-			dialog
-				.querySelector<HTMLAnchorElement>('[data-language-choice="en"]')
-				?.focus();
+		switcher?.addEventListener(
+			'focusout',
+			() => {
+				window.requestAnimationFrame(() => {
+					if (switcher && !switcher.contains(document.activeElement))
+						closeMenu();
+				});
+			},
+			{ signal },
+		);
+
+		dialog?.addEventListener(
+			'cancel',
+			(event) => {
+				event.preventDefault();
+				languagePromptDismissed = true;
+				dialog.close();
+				focusAfterDialog();
+			},
+			{ signal },
+		);
+
+		document
+			.querySelectorAll<HTMLAnchorElement>('[data-language-choice]')
+			.forEach((link) => {
+				link.addEventListener(
+					'click',
+					(event) => {
+						const chosen = link.dataset.languageChoice;
+						if (chosen !== 'es' && chosen !== 'en') return;
+						if (!writeStored(preferenceKey, chosen))
+							writeStored(preferenceKey, chosen, true);
+						const fromDialog = link.hasAttribute('data-language-prompt');
+						if (fromDialog) {
+							// Carry the confirmation toast to the destination language page.
+							writeStored(toastKey, '1', true);
+							dialog?.close();
+						}
+						closeMenu();
+						if (chosen === currentLanguage) {
+							event.preventDefault();
+							if (fromDialog) {
+								takeStored(toastKey, true);
+								focusAfterDialog();
+								showToast();
+							} else if (link.closest('[data-language-switcher]')) {
+								trigger?.focus();
+							}
+						}
+					},
+					{ signal },
+				);
+			});
+
+		function initializeLanguageExperience() {
+			// A saved choice suppresses the prompt without overriding an explicit URL.
+			const saved = preference();
+			const pendingSessionToast = takeStored(toastKey, true);
+			// Discard persistent toast flags left by older versions.
+			takeStored(toastKey);
+			if (pendingSessionToast === '1') showToast();
+			if (
+				saved ||
+				languagePromptDismissed ||
+				!dialog ||
+				root?.dataset.suggestLanguage === 'false'
+			)
+				return;
+			const primary = navigator.languages?.[0] || navigator.language || '';
+			if (!dialog.open && /^en(?:-|$)/i.test(primary)) {
+				dialog.showModal();
+				dialog
+					.querySelector<HTMLAnchorElement>('[data-language-choice="en"]')
+					?.focus();
+			}
 		}
-	}
 
-	initializeLanguageExperience();
-	// Back/forward cache restores a page without rerunning its scripts.
-	window.addEventListener('pageshow', (event) => {
-		if (event.persisted) initializeLanguageExperience();
-	}, { signal });
-}
-document.addEventListener('astro:page-load', initializeLanguagePage);
-initializeLanguagePage();
+		initializeLanguageExperience();
+		// Back/forward cache restores a page without rerunning its scripts.
+		window.addEventListener(
+			'pageshow',
+			(event) => {
+				if (event.persisted) initializeLanguageExperience();
+			},
+			{ signal },
+		);
+	}
+	document.addEventListener('astro:page-load', initializeLanguagePage);
+	initializeLanguagePage();
 </script>

@@ -4,13 +4,23 @@ import test from 'node:test';
 import vm from 'node:vm';
 import ts from 'typescript';
 
-const source = readFileSync(new URL('../src/scripts/not-found.ts', import.meta.url), 'utf8');
-const script = ts.transpileModule(source.replace('import.meta.env.BASE_URL', "'/tiki-hostel/'"), {
-	compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
-}).outputText;
+const source = readFileSync(
+	new URL('../src/scripts/not-found.ts', import.meta.url),
+	'utf8',
+);
+const script = ts.transpileModule(
+	source.replace('import.meta.env.BASE_URL', "'/tiki-hostel/'"),
+	{
+		compilerOptions: {
+			target: ts.ScriptTarget.ES2022,
+			module: ts.ModuleKind.CommonJS,
+		},
+	},
+).outputText;
 const exports = {};
 vm.runInNewContext(script, {
-	exports, URL,
+	exports,
+	URL,
 	document: { querySelector: () => null, addEventListener() {} },
 	window: { location: { href: 'https://example.test/tiki-hostel/' } },
 });
@@ -32,5 +42,9 @@ test('404 language selection respects the deployment base and whole en segment',
 			assert.equal(result.en, prefix + '/en' + spanish);
 		}
 	}
-	assert.equal(exports.getNotFoundPaths('/tiki-hostel-other/en/missing', '/tiki-hostel').language, 'es');
+	assert.equal(
+		exports.getNotFoundPaths('/tiki-hostel-other/en/missing', '/tiki-hostel')
+			.language,
+		'es',
+	);
 });

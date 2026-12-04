@@ -225,17 +225,6 @@ summary:focus-visible {
 	font-size: 12px;
 }
 
-.button--outline {
-	border-color: var(--color-ink);
-	background: transparent;
-	color: var(--color-ink);
-}
-
-.button--outline:hover {
-	background: var(--color-ink);
-	color: #fff;
-}
-
 .site-header {
 	position: absolute;
 	inset: 0 0 auto;
@@ -280,16 +269,6 @@ summary:focus-visible {
 	max-width: none;
 	height: auto;
 	transform: translate(-14px, -10px);
-}
-
-.brand__name {
-	font-family: var(--font-display);
-	font-size: 28px;
-	font-weight: 900;
-	line-height: 1;
-	font-variation-settings:
-		'SOFT' 0,
-		'WONK' 1;
 }
 
 .desktop-nav {
@@ -368,16 +347,11 @@ summary:focus-visible {
 	color: #fff;
 }
 
-.hero__media,
-.hero::before,
-.hero::after {
+.hero__media {
 	position: absolute;
 	inset: 0;
 	width: 100%;
 	height: 100%;
-}
-
-.hero__media {
 	z-index: 0;
 }
 
@@ -386,8 +360,7 @@ summary:focus-visible {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
-	object-position: var(--hero-image-position, center 50%);
-	--hero-image-position: center 50%;
+	object-position: center 50%;
 }
 
 .home-photo {
@@ -408,31 +381,13 @@ summary:focus-visible {
 	object-position: center 72%;
 }
 
+.gallery-grid__item:nth-child(4) {
+	container-type: inline-size;
+}
+
 .gallery-grid__item:nth-child(4) .home-photo {
-	object-position: 60% center;
-}
-
-.hero::before,
-.hero::after {
-	z-index: 1;
-	content: '';
-	pointer-events: none;
-}
-
-.hero::before {
-	background:
-		linear-gradient(to bottom, rgb(10 17 17 / 32%), transparent 30%),
-		rgb(7 13 12 / 8%);
-}
-
-.hero::after {
-	background:
-		radial-gradient(
-			ellipse 65% 58% at 16% 80%,
-			rgb(7 12 10 / 68%),
-			transparent 78%
-		),
-		linear-gradient(to top, rgb(7 12 10 / 30%), transparent 55%);
+	/* Keep the sun near the left edge as the card changes width. */
+	object-position: max(100%, calc(50% - 38cqw)) center;
 }
 
 .hero__content {
@@ -444,7 +399,6 @@ summary:focus-visible {
 
 .hero__intro {
 	max-width: 710px;
-	text-shadow: 0 2px 12px rgb(0 0 0 / 42%);
 }
 
 .hero__heading {
@@ -468,65 +422,6 @@ summary:focus-visible {
 
 .hero__cta {
 	display: none;
-}
-
-.identity-strip {
-	min-height: 120px;
-	background: var(--color-sand);
-}
-
-.identity-strip__inner {
-	display: flex;
-	min-height: 120px;
-	align-items: center;
-	justify-content: space-between;
-	gap: 30px;
-}
-
-.identity-strip__copy {
-	display: flex;
-	align-items: center;
-	gap: 24px;
-}
-
-.identity-badge {
-	flex: 0 0 auto;
-	padding: 4px 10px;
-	border-radius: 999px;
-	background: var(--color-terracotta-text);
-	color: #fff;
-	font-size: 11px;
-	font-weight: 700;
-	letter-spacing: 0.025em;
-	text-transform: uppercase;
-}
-
-.identity-strip__copy p {
-	font-size: 14px;
-	font-weight: 600;
-	line-height: 1.5;
-}
-
-.identity-mark {
-	width: 136px;
-	height: 24px;
-	flex: 0 0 136px;
-}
-
-.identity-mark svg {
-	display: block;
-}
-
-.identity-mark__mountains {
-	color: var(--color-forest);
-}
-
-.identity-mark__horizon {
-	color: var(--color-ink);
-}
-
-.identity-mark__water {
-	color: var(--color-blue);
 }
 
 .architecture__inner {
@@ -777,7 +672,9 @@ summary:focus-visible {
 
 	.gallery-grid__item {
 		outline: 1px solid transparent;
-		transition: outline-color 250ms ease, box-shadow 250ms ease;
+		transition:
+			outline-color 250ms ease,
+			box-shadow 250ms ease;
 	}
 
 	.gallery-grid__item:first-child {
@@ -1084,12 +981,6 @@ summary:focus-visible {
 	font-size: 13px;
 }
 
-.site-footer__legal {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 12px 24px;
-}
-
 @media (min-width: 821px) and (max-width: 1100px) {
 	.gallery-grid__item:first-child .home-photo {
 		/* Keep both people, the swing seat and the summit in narrow four-column cards. */
@@ -1305,37 +1196,17 @@ summary:focus-visible {
 		margin-top: 18px;
 	}
 	.hero {
-		padding-top: 180px;
-		padding-bottom: calc(56px + 75.33px);
-	}
-	.hero::after {
-		background:
-			radial-gradient(
-				ellipse 105% 68% at 25% 78%,
-				rgb(7 12 10 / 70%),
-				transparent 78%
-			),
-			linear-gradient(to top, rgb(7 12 10 / 48%), transparent 72%);
+		min-height: 84svh;
+		padding-block: clamp(120px, 20svh, 180px) clamp(32px, 5svh, 56px);
 	}
 	.hero__image {
-		--hero-image-position: 58% center;
+		object-position: 68% center;
 	}
 	.hero .display-title {
 		font-size: clamp(3rem, 6.7vw, 4.2rem);
 	}
 	.hero__description {
 		max-width: 560px;
-	}
-	.identity-strip__inner {
-		padding-block: 28px;
-	}
-	.identity-strip__inner {
-		flex-wrap: wrap;
-	}
-	.identity-strip__copy {
-		align-items: flex-start;
-		flex-direction: column;
-		gap: 12px;
 	}
 	.architecture__inner,
 	.human-experience__inner {
@@ -1413,35 +1284,15 @@ summary:focus-visible {
 		padding-top: 18px;
 	}
 	.hero {
-		min-height: max(100svh, 640px);
-		padding-top: 146px;
-		padding-bottom: clamp(32px, 4svh, 40px);
-	}
-	/* Fade the tall image before it reaches the mobile copy. */
-	.hero__media {
-		height: clamp(430px, 68svh, 650px);
-		-webkit-mask-image: linear-gradient(
-			to bottom,
-			#000 0%,
-			#000 56%,
-			transparent 100%
-		);
-		mask-image: linear-gradient(to bottom, #000 0%, #000 56%, transparent 100%);
+		--page-gutter: 24px;
+		padding-block: clamp(112px, 18svh, 150px) clamp(24px, 4svh, 36px);
 	}
 	.hero__image {
-		/* The narrow crop keeps the hostel and volcano in frame. */
-		--hero-image-position: 58% center;
-	}
-	.hero::after {
-		background: linear-gradient(
-			to bottom,
-			transparent 28%,
-			rgb(7 12 10 / 8%) 48%,
-			rgb(7 12 10 / 25%) 72%,
-			transparent 100%
-		);
+		object-position: 73% center;
 	}
 	.hero__intro {
+		display: flex;
+		flex-direction: column;
 		max-width: 440px;
 	}
 	.hero__heading {
@@ -1455,11 +1306,14 @@ summary:focus-visible {
 		line-height: 1.02;
 	}
 	.hero .display-title {
-		font-size: clamp(2.15rem, 9vw, 2.7rem);
-		line-height: 1.07;
+		font-size: clamp(2rem, 8.6vw, 2.25rem);
+		line-height: 1.12;
 		letter-spacing: -0.035em;
 	}
 	.hero__description {
+		/* Keep the photo's intrinsic layout height on short screens. */
+		order: -1;
+		visibility: hidden;
 		max-width: 41ch;
 		margin-top: 14px;
 		font-size: clamp(15px, 3.9vw, 16px);
@@ -1484,23 +1338,6 @@ summary:focus-visible {
 	.hero__cta:focus-visible {
 		outline: 3px solid #fff;
 		outline-offset: 4px;
-	}
-	.identity-strip__inner {
-		align-items: flex-start;
-		gap: 20px;
-	}
-	.identity-strip__copy p {
-		font-size: 13px;
-	}
-	.identity-mark {
-		width: 76px;
-		height: 14px;
-		flex-basis: 76px;
-		margin-top: 5px;
-	}
-	.identity-mark svg {
-		transform: scale(0.5588235);
-		transform-origin: top left;
 	}
 	.section-title {
 		font-size: 2.35rem;

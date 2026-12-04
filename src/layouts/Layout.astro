@@ -23,7 +23,9 @@ const {
 const site = Astro.site ?? Astro.url;
 // Canonical and hreflang URLs must remain absolute across both language routes and the site base.
 const absoluteHref = (targetLanguage: Language) =>
-	page === null ? undefined : new URL(getLocalizedHref(page, targetLanguage), site).href;
+	page === null
+		? undefined
+		: new URL(getLocalizedHref(page, targetLanguage), site).href;
 const esHref = absoluteHref('es');
 const enHref = absoluteHref('en');
 const canonicalHref = language === 'es' ? esHref : enHref;
@@ -34,31 +36,55 @@ const canonicalHref = language === 'es' ? esHref : enHref;
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="icon" type="image/png" sizes="16x16" href={withBase('/favicon-16.png')} />
-		<link rel="icon" type="image/png" sizes="32x32" href={withBase('/favicon-32.png')} />
+		<link
+			rel="icon"
+			type="image/png"
+			sizes="16x16"
+			href={withBase('/favicon-16.png')}
+		/>
+		<link
+			rel="icon"
+			type="image/png"
+			sizes="32x32"
+			href={withBase('/favicon-32.png')}
+		/>
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
 		<meta property="og:type" content="website" />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		{page !== null && <meta property="og:url" content={canonicalHref} />}
-		<meta property="og:locale" content={language === 'es' ? 'es_NI' : 'en_US'} />
-		<meta property="og:locale:alternate" content={language === 'es' ? 'en_US' : 'es_NI'} />
+		<meta
+			property="og:locale"
+			content={language === 'es' ? 'es_NI' : 'en_US'}
+		/>
+		<meta
+			property="og:locale:alternate"
+			content={language === 'es' ? 'en_US' : 'es_NI'}
+		/>
 		<meta property="og:site_name" content={content.layout.title} />
-		{(page === null || import.meta.env.PUBLIC_ALLOW_INDEXING !== 'true') && <meta name="robots" content="noindex, follow" />}
+		{(page === null ||
+			import.meta.env.DEV ||
+			import.meta.env.PUBLIC_ALLOW_INDEXING === 'false') && (
+			<meta name="robots" content="noindex, follow" />
+		)}
 		<meta name="theme-color" content="#faf6f0" />
-		{page !== null && <>
-			<link rel="canonical" href={canonicalHref} />
-			<link rel="alternate" hreflang="es" href={esHref} />
-			<link rel="alternate" hreflang="en" href={enHref} />
-			<link rel="alternate" hreflang="x-default" href={esHref} />
-		</>}
+		{page !== null && (
+			<>
+				<link rel="canonical" href={canonicalHref} />
+				<link rel="alternate" hreflang="es" href={esHref} />
+				<link rel="alternate" hreflang="en" href={enHref} />
+				<link rel="alternate" hreflang="x-default" href={esHref} />
+			</>
+		)}
 		<link rel="stylesheet" href={withBase('/fonts/fonts.css')} />
 		<title>{title}</title>
 		<ClientRouter fallback="swap" />
 	</head>
 	<body>
-		<a class="skip-link" href="#main-content">{content.shared.nav.skipToContent}</a>
+		<a class="skip-link" href="#main-content">
+			{content.shared.nav.skipToContent}
+		</a>
 		<slot />
 		<script>
 			import '../scripts/not-found';

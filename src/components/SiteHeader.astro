@@ -43,25 +43,26 @@ const enHref = language === 'en' ? currentHref : equivalentHref;
 		</a>
 
 		<nav class="desktop-nav" aria-label={content.shared.nav.desktopLabel}>
-			<a href={homeHref} aria-current={isHome ? 'page' : undefined}
-				>{content.shared.nav.home}</a
-			>
-			<a href={hostelHref} aria-current={isHostel ? 'page' : undefined}
-				>{content.shared.nav.hostel}</a
-			>
-			<a href={activitiesHref} aria-current={isActivities ? 'page' : undefined}
-				>{content.shared.nav.activities}</a
-			>
-			<a href={contactPageHref} aria-current={isContact ? 'page' : undefined}
-				>{content.shared.nav.contact}</a
-			>
+			<a href={homeHref} aria-current={isHome ? 'page' : undefined}>
+				{content.shared.nav.home}
+			</a>
+			<a href={hostelHref} aria-current={isHostel ? 'page' : undefined}>
+				{content.shared.nav.hostel}
+			</a>
+			<a href={activitiesHref} aria-current={isActivities ? 'page' : undefined}>
+				{content.shared.nav.activities}
+			</a>
+			<a href={contactPageHref} aria-current={isContact ? 'page' : undefined}>
+				{content.shared.nav.contact}
+			</a>
 			<a
 				class="button button--small"
 				href={contactHref}
 				target="_blank"
 				rel="noopener noreferrer"
-				>{content.shared.nav.direct}</a
 			>
+				{content.shared.nav.direct}
+			</a>
 			<div class="language-switcher" data-language-switcher>
 				<button
 					class="language-switcher__trigger"
@@ -84,9 +85,7 @@ const enHref = language === 'en' ? currentHref : equivalentHref;
 						focusable="false"
 					>
 						<circle cx="12" cy="12" r="9"></circle>
-						<path
-							d="M3 12h18M12 3c2.7 2.4 4.1 5.4 4.1 9s-1.4 6.6-4.1 9c-2.7-2.4-4.1-5.4-4.1-9S9.3 5.4 12 3Z"
-						></path>
+						<path d="M3 12h18M12 3c2.7 2.4 4.1 5.4 4.1 9s-1.4 6.6-4.1 9c-2.7-2.4-4.1-5.4-4.1-9S9.3 5.4 12 3Z"></path>
 					</svg>
 				</button>
 				<div
@@ -101,14 +100,18 @@ const enHref = language === 'en' ? currentHref : equivalentHref;
 						href={esHref}
 						lang="es"
 						aria-current={language === 'es' ? 'true' : undefined}
-						data-language-choice="es">{content.shared.language.spanish}</a
+						data-language-choice="es"
 					>
+						{content.shared.language.spanish}
+					</a>
 					<a
 						href={enHref}
 						lang="en"
 						aria-current={language === 'en' ? 'true' : undefined}
-						data-language-choice="en">{content.shared.language.english}</a
+						data-language-choice="en"
 					>
+						{content.shared.language.english}
+					</a>
 				</div>
 			</div>
 		</nav>
@@ -117,9 +120,11 @@ const enHref = language === 'en' ? currentHref : equivalentHref;
 			<button
 				class="mobile-nav__trigger"
 				type="button"
-				aria-label={language === 'es'
-					? 'Abrir menú de navegación'
-					: 'Open navigation menu'}
+				aria-label={
+					language === 'es'
+						? 'Abrir menú de navegación'
+						: 'Open navigation menu'
+				}
 				aria-expanded="false"
 				aria-controls="mobile-nav-drawer"
 				data-mobile-nav-trigger
@@ -148,9 +153,11 @@ const enHref = language === 'en' ? currentHref : equivalentHref;
 					<button
 						class="mobile-nav__close"
 						type="button"
-						aria-label={language === 'es'
-							? 'Cerrar menú de navegación'
-							: 'Close navigation menu'}
+						aria-label={
+							language === 'es'
+								? 'Cerrar menú de navegación'
+								: 'Close navigation menu'
+						}
 						data-mobile-nav-close
 					>
 						<svg
@@ -172,50 +179,57 @@ const enHref = language === 'en' ? currentHref : equivalentHref;
 					class="mobile-nav__links"
 					aria-label={content.shared.nav.mobileLabel}
 				>
-					<a href={homeHref} aria-current={isHome ? 'page' : undefined}
-						>{content.shared.nav.home}</a
-					>
-					<a href={hostelHref} aria-current={isHostel ? 'page' : undefined}
-						>{content.shared.nav.hostel}</a
-					>
+					<a href={homeHref} aria-current={isHome ? 'page' : undefined}>
+						{content.shared.nav.home}
+					</a>
+					<a href={hostelHref} aria-current={isHostel ? 'page' : undefined}>
+						{content.shared.nav.hostel}
+					</a>
 					<a
 						href={activitiesHref}
 						aria-current={isActivities ? 'page' : undefined}
-						>{content.shared.nav.activities}</a
 					>
+						{content.shared.nav.activities}
+					</a>
 					<a
 						href={contactPageHref}
 						aria-current={isContact ? 'page' : undefined}
-						>{content.shared.nav.contact}</a
 					>
+						{content.shared.nav.contact}
+					</a>
 					<a
 						class="button button--small"
 						href={contactHref}
 						target="_blank"
 						rel="noopener noreferrer"
-						>{content.shared.nav.direct}</a
 					>
+						{content.shared.nav.direct}
+					</a>
 					<div
 						class="mobile-nav__languages"
 						role="group"
 						aria-label={content.shared.language.groupLabel}
 					>
-						<span class="mobile-nav__language-label"
-							>{content.shared.language.groupLabel}</span
-						>
+						<span class="mobile-nav__language-label">
+							{content.shared.language.groupLabel}
+						</span>
 						<div class="mobile-nav__language-options">
 							<a
 								href={esHref}
 								lang="es"
 								aria-current={language === 'es' ? 'true' : undefined}
-								data-language-choice="es">{content.shared.language.spanish}</a
+								data-language-choice="es"
 							>
+								{content.shared.language.spanish}
+							</a>
 							<a
 								href={enHref}
 								lang="en"
 								aria-current={language === 'en' ? 'true' : undefined}
-								data-language-choice="en">{content.shared.language.english}</a
+								data-language-choice="en"
 							>
+								{content.shared.language.english}
+							</a>
 						</div>
 					</div>
 				</nav>
@@ -233,93 +247,115 @@ const enHref = language === 'en' ? currentHref : equivalentHref;
 />
 
 <script>
-let headerListeners: AbortController | undefined;
-let initializedHeader: Element | null | undefined;
-function initializeHeader() {
-	const header = document.querySelector('.site-header');
-	if (header === initializedHeader) return;
-	initializedHeader = header;
-	headerListeners?.abort();
-	const signal = (headerListeners = new AbortController()).signal;
-	const mobileTrigger = document.querySelector<HTMLButtonElement>(
-		'[data-mobile-nav-trigger]',
-	);
-	const mobileDrawer = document.querySelector<HTMLDialogElement>(
-		'[data-mobile-nav-drawer]',
-	);
-	const mobileClose = mobileDrawer?.querySelector<HTMLButtonElement>(
-		'[data-mobile-nav-close]',
-	);
-	let closeTimer: number | undefined;
-	// Restore the page's previous scroll state after the modal drawer closes.
-	let previousBodyOverflow = '';
-	let previousHtmlOverflow = '';
+	let headerListeners: AbortController | undefined;
+	let initializedHeader: Element | null | undefined;
+	function initializeHeader() {
+		const header = document.querySelector('.site-header');
+		if (header === initializedHeader) return;
+		initializedHeader = header;
+		headerListeners?.abort();
+		const signal = (headerListeners = new AbortController()).signal;
+		const mobileTrigger = document.querySelector<HTMLButtonElement>(
+			'[data-mobile-nav-trigger]',
+		);
+		const mobileDrawer = document.querySelector<HTMLDialogElement>(
+			'[data-mobile-nav-drawer]',
+		);
+		const mobileClose = mobileDrawer?.querySelector<HTMLButtonElement>(
+			'[data-mobile-nav-close]',
+		);
+		let closeTimer: number | undefined;
+		// Restore the page's previous scroll state after the modal drawer closes.
+		let previousBodyOverflow = '';
+		let previousHtmlOverflow = '';
 
-	function finishClose() {
-		if (!mobileDrawer?.open) return;
-		mobileDrawer.close();
-		mobileDrawer.classList.remove('mobile-nav__drawer--closing');
-		document.body.style.overflow = previousBodyOverflow;
-		document.documentElement.style.overflow = previousHtmlOverflow;
-		mobileTrigger?.setAttribute('aria-expanded', 'false');
-		mobileTrigger?.focus();
-	}
-
-	// Wait for the exit animation, except when reduced motion is requested.
-	function closeMobileDrawer(immediate = false) {
-		if (!mobileDrawer?.open) return;
-		window.clearTimeout(closeTimer);
-		if (
-			immediate ||
-			window.matchMedia('(prefers-reduced-motion: reduce)').matches
-		) {
-			finishClose();
-			return;
+		function finishClose() {
+			if (!mobileDrawer?.open) return;
+			mobileDrawer.close();
+			mobileDrawer.classList.remove('mobile-nav__drawer--closing');
+			document.body.style.overflow = previousBodyOverflow;
+			document.documentElement.style.overflow = previousHtmlOverflow;
+			mobileTrigger?.setAttribute('aria-expanded', 'false');
+			mobileTrigger?.focus();
 		}
-		mobileDrawer.classList.add('mobile-nav__drawer--closing');
-		closeTimer = window.setTimeout(finishClose, 220);
+
+		// Wait for the exit animation, except when reduced motion is requested.
+		function closeMobileDrawer(immediate = false) {
+			if (!mobileDrawer?.open) return;
+			window.clearTimeout(closeTimer);
+			if (
+				immediate ||
+				window.matchMedia('(prefers-reduced-motion: reduce)').matches
+			) {
+				finishClose();
+				return;
+			}
+			mobileDrawer.classList.add('mobile-nav__drawer--closing');
+			closeTimer = window.setTimeout(finishClose, 220);
+		}
+
+		mobileTrigger?.addEventListener(
+			'click',
+			() => {
+				if (!mobileDrawer || mobileDrawer.open) return;
+				previousBodyOverflow = document.body.style.overflow;
+				previousHtmlOverflow = document.documentElement.style.overflow;
+				document.body.style.overflow = 'hidden';
+				document.documentElement.style.overflow = 'hidden';
+				mobileDrawer.showModal();
+				mobileTrigger.setAttribute('aria-expanded', 'true');
+				mobileClose?.focus();
+			},
+			{ signal },
+		);
+
+		mobileClose?.addEventListener('click', () => closeMobileDrawer(), {
+			signal,
+		});
+		mobileDrawer?.addEventListener(
+			'cancel',
+			(event) => {
+				event.preventDefault();
+				closeMobileDrawer();
+			},
+			{ signal },
+		);
+		// Backdrop clicks target the dialog; bounds separate them from clicks in the panel.
+		mobileDrawer?.addEventListener(
+			'click',
+			(event) => {
+				if (event.target !== mobileDrawer) return;
+				const bounds = mobileDrawer.getBoundingClientRect();
+				if (
+					event.clientX < bounds.left ||
+					event.clientX > bounds.right ||
+					event.clientY < bounds.top ||
+					event.clientY > bounds.bottom
+				)
+					closeMobileDrawer();
+			},
+			{ signal },
+		);
+		mobileDrawer?.querySelectorAll<HTMLAnchorElement>('a').forEach((link) => {
+			link.addEventListener('click', () => closeMobileDrawer(true), { signal });
+		});
+		document.addEventListener(
+			'astro:before-swap',
+			() => closeMobileDrawer(true),
+			{ signal },
+		);
+		signal.addEventListener('abort', () => window.clearTimeout(closeTimer), {
+			once: true,
+		});
+		// A modal left open after resizing would block the desktop navigation.
+		window.matchMedia('(min-width: 821px)').addEventListener(
+			'change',
+			(event) => {
+				if (event.matches) closeMobileDrawer(true);
+			},
+			{ signal },
+		);
 	}
-
-	mobileTrigger?.addEventListener('click', () => {
-		if (!mobileDrawer || mobileDrawer.open) return;
-		previousBodyOverflow = document.body.style.overflow;
-		previousHtmlOverflow = document.documentElement.style.overflow;
-		document.body.style.overflow = 'hidden';
-		document.documentElement.style.overflow = 'hidden';
-		mobileDrawer.showModal();
-		mobileTrigger.setAttribute('aria-expanded', 'true');
-		mobileClose?.focus();
-	}, { signal });
-
-	mobileClose?.addEventListener('click', () => closeMobileDrawer(), { signal });
-	mobileDrawer?.addEventListener('cancel', (event) => {
-		event.preventDefault();
-		closeMobileDrawer();
-	}, { signal });
-	// Backdrop clicks target the dialog; bounds separate them from clicks in the panel.
-	mobileDrawer?.addEventListener('click', (event) => {
-		if (event.target !== mobileDrawer) return;
-		const bounds = mobileDrawer.getBoundingClientRect();
-		if (
-			event.clientX < bounds.left ||
-			event.clientX > bounds.right ||
-			event.clientY < bounds.top ||
-			event.clientY > bounds.bottom
-		)
-			closeMobileDrawer();
-	}, { signal });
-	mobileDrawer?.querySelectorAll<HTMLAnchorElement>('a').forEach((link) => {
-		link.addEventListener('click', () => closeMobileDrawer(true), { signal });
-	});
-	document.addEventListener('astro:before-swap', () => closeMobileDrawer(true), { signal });
-	signal.addEventListener('abort', () => window.clearTimeout(closeTimer), { once: true });
-	// A modal left open after resizing would block the desktop navigation.
-	window
-		.matchMedia('(min-width: 821px)')
-		.addEventListener('change', (event) => {
-			if (event.matches) closeMobileDrawer(true);
-		}, { signal });
-}
-document.addEventListener('astro:page-load', initializeHeader);
-initializeHeader();
+	document.addEventListener('astro:page-load', initializeHeader);
+	initializeHeader();
 </script>

@@ -2,7 +2,6 @@
 import Layout from '../../layouts/Layout.astro';
 import SiteHeader from '../SiteHeader.astro';
 import HeroSection from '../HeroSection.astro';
-import IdentityStrip from '../IdentityStrip.astro';
 import ArchitectureSection from '../ArchitectureSection.astro';
 import SpacesSection from '../SpacesSection.astro';
 import HumanExperienceSection from '../HumanExperienceSection.astro';
@@ -24,7 +23,23 @@ const content = getContent(language);
 	<!-- Figma copy remains provisional until the client validates commercial claims. -->
 	<main id="main-content" tabindex="-1" data-content-status="provisional">
 		<HeroSection content={content} />
-		<IdentityStrip content={content} />
+		<section class="welcome" aria-labelledby="welcome-title">
+			<div class="welcome__inner container">
+				<header class="section-heading">
+					<p class="eyebrow eyebrow--terracotta">
+						{content.home.welcome.eyebrow}
+					</p>
+					<h2 class="section-title" id="welcome-title">
+						{content.home.welcome.title}
+					</h2>
+				</header>
+				<div class="welcome__body">
+					{content.home.welcome.paragraphs.map((paragraph) => (
+						<p>{paragraph}</p>
+					))}
+				</div>
+			</div>
+		</section>
 		<ArchitectureSection content={content} />
 		<SpacesSection content={content} />
 		<HumanExperienceSection content={content} />
@@ -33,3 +48,38 @@ const content = getContent(language);
 	</main>
 	<SiteFooter content={content} language={language} activePage="home" />
 </Layout>
+
+<style>
+	.welcome {
+		padding-block: clamp(48px, 6vw, 80px);
+		background: #efe5d8;
+	}
+
+	.welcome__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+		align-items: start;
+		gap: clamp(40px, 6vw, 80px);
+	}
+
+	.welcome h2 {
+		max-width: 18ch;
+		text-wrap: balance;
+	}
+
+	.welcome__body {
+		display: grid;
+		gap: 1.2em;
+		max-width: 62ch;
+		color: rgb(35 35 33 / 82%);
+		font-size: clamp(1rem, 1.3vw, 1.125rem);
+		line-height: 1.7;
+	}
+
+	@media (max-width: 900px) {
+		.welcome__inner {
+			grid-template-columns: 1fr;
+			gap: 24px;
+		}
+	}
+</style>

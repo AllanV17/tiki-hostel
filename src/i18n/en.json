@@ -36,14 +36,21 @@
       "directBooking": "Book Direct",
       "contact": "Get in Touch",
       "socialLabel": "Social media",
-      "legalLabel": "Provisional legal information",
       "booking": "Booking",
       "hostelworld": "Hostelworld",
       "whatsapp": "WhatsApp",
       "instagram": "Instagram",
       "facebook": "Facebook",
-      "privacyPolicy": "Privacy Policy",
-      "cookies": "Cookies",
+      "privacy": {
+        "label": "Privacy & Cookies",
+        "title": "Privacy and Cookie Policy",
+        "close": "Close",
+        "intro": "At Tiki Hostel Ometepe, we respect your privacy. Our website is for informational purposes and does not collect personal information through forms or use advertising cookies or tracking technologies.",
+        "storage": "We save your preferred language in your browser's local storage. If local storage is unavailable, we use session storage. We also use session storage to briefly confirm your language choice. Our hosting provider may record technical information necessary to keep the website running smoothly and securely.",
+        "external": "External booking platforms, messaging services, and social networks have their own privacy policies. Any information you share directly with us will be used to respond to your inquiries and manage your reservations.",
+        "contactIntro": "If you have any privacy-related questions, please reach out through our",
+        "contactLink": "contact page"
+      },
       "homeSections": "Sections",
       "explore": "Explore",
       "environment": "Surroundings",
@@ -80,6 +87,14 @@
       "badge": "The Essence of Ometepe",
       "description": "Two volcanoes meet the lake's horizon.",
       "symbolLabel": "Symbol of two volcanoes, the horizon, and water"
+    },
+    "welcome": {
+      "eyebrow": "WELCOME TO TIKI HOSTEL OMETEPE",
+      "title": "Your little piece of Nicaraguan paradise",
+      "paragraphs": [
+        "We are Tiki Hostel Ometepe, a local family opening the doors of our home to share the beauty, calm, and authentic spirit of our beloved Ometepe Island with you.",
+        "Our little corner is set in a privileged location, surrounded by the lush nature of the Istián River and just across from the beautiful waters of Santa Cruz Beach. Here, the landscape becomes part of your experience: a tropical setting filled with greenery, where you can wake up to the sounds of nature, enjoy the lake breeze, and take in the magic of the volcanoes."
+      ]
     },
     "architecture": {
       "eyebrow": "Wood, Breeze & Quiet",
@@ -146,7 +161,7 @@
         "Two women on the wooden seat of a swing by the lake, with a volcano in the background",
         "Path through tropical forest",
         "Four people beside a lake and green mountains",
-        "Silhouette of an Ometepe volcano at sunset"
+        "A volcano silhouetted across the lake beneath a golden sunset sky"
       ]
     },
     "contact": {
@@ -161,7 +176,7 @@
   "hostel": {
     "meta": {
       "title": "The Hostel | Tiki Hostel Ometepe",
-      "description": "Explore Tiki Hostel Ometepe's accommodations, shared spaces, and practical details. Some information is still being confirmed."
+      "description": "Explore Tiki Hostel Ometepe's accommodations, shared spaces, and practical details."
     },
     "hero": {
       "eyebrow": "Ometepe — a home between volcanoes",
@@ -183,10 +198,7 @@
     },
     "spaces": {
       "eyebrow": "Shared Spaces",
-      "title": [
-        "Spaces to Gather",
-        " & Unwind"
-      ],
+      "title": ["Spaces to Gather", " & Unwind"],
       "description": "Shared spaces to slow down, connect with fellow travelers, and enjoy the island atmosphere.",
       "carousel": {
         "label": "Shared spaces photo gallery",

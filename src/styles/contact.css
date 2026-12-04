@@ -167,7 +167,9 @@
 	background: var(--color-sand);
 	color: var(--color-ink);
 	text-decoration: none;
-	transition: border-color 250ms ease, box-shadow 250ms ease;
+	transition:
+		border-color 250ms ease,
+		box-shadow 250ms ease;
 }
 
 .contact-location__map-icon {
@@ -265,8 +267,7 @@
 	border-bottom: 1px solid #d9d1c5;
 }
 
-.contact-connect__links a,
-.contact-connect__pending {
+.contact-connect__links a {
 	display: flex;
 	align-items: center;
 	gap: 14px;

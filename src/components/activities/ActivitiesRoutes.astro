@@ -4,7 +4,9 @@ import ActivityImagePlaceholder from './ActivityImagePlaceholder.astro';
 import kayakImage from '../../assets/activities/tarjeta-kayak-viajero-orilla-arbolada-volcan.png';
 import horsebackImage from '../../assets/activities/tarjeta-paseo-a-caballo.png';
 import hikingImage from '../../assets/activities/tarjeta-senderismo.png';
-interface Props { content: SiteContent; }
+interface Props {
+	content: SiteContent;
+}
 const { content } = Astro.props;
 const cards = [
 	{ image: kayakImage, variant: 'kayak' },
@@ -13,7 +15,10 @@ const cards = [
 ];
 ---
 
-<section class="activities-routes activities-container" aria-labelledby="activities-routes-title">
+<section
+	class="activities-routes activities-container"
+	aria-labelledby="activities-routes-title"
+>
 	<div class="activities-section-head" data-reveal="up">
 		<div>
 			<p class="activities-eyebrow">{content.activities.routes.eyebrow}</p>
@@ -23,8 +28,14 @@ const cards = [
 	</div>
 	<div class="activities-routes__grid" data-reveal-stagger>
 		{content.activities.routes.items.map((activity, index) => (
-			<article class={`activity-card activity-card--${cards[index].variant}`} data-reveal="up">
-				<ActivityImagePlaceholder src={cards[index].image} alt={activity.imageAlt} />
+			<article
+				class={`activity-card activity-card--${cards[index].variant}`}
+				data-reveal="up"
+			>
+				<ActivityImagePlaceholder
+					src={cards[index].image}
+					alt={activity.imageAlt}
+				/>
 				<div class="activity-card__copy">
 					<p class="activities-eyebrow">{activity.category}</p>
 					<h3>{activity.title}</h3>

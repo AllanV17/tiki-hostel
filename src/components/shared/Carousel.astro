@@ -35,7 +35,11 @@ const { images, label, labels } = Astro.props;
 	<div class="carousel__track" tabindex="0" data-carousel-track>
 		{images.map((image, index) => (
 			<div
-				class:list={['carousel__slide', 'carousel-photo', { 'is-active': index === 0 }]}
+				class:list={[
+					'carousel__slide',
+					'carousel-photo',
+					{ 'is-active': index === 0 },
+				]}
 				data-carousel-slide
 			>
 				<Image

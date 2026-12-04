@@ -70,7 +70,9 @@
 	color: #fff;
 	font-size: 14px;
 	text-decoration: none;
-	transition: background-color 160ms ease, opacity 160ms ease;
+	transition:
+		background-color 160ms ease,
+		opacity 160ms ease;
 }
 
 .language-switcher__menu a:active {
@@ -159,7 +161,11 @@
 	color: #fff;
 	font-size: 13px;
 	text-decoration: none;
-	transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, opacity 160ms ease;
+	transition:
+		background-color 160ms ease,
+		border-color 160ms ease,
+		color 160ms ease,
+		opacity 160ms ease;
 }
 
 .mobile-nav__language-options a:active {
@@ -252,7 +258,9 @@
 	font-size: 13px;
 	font-weight: 700;
 	text-decoration: none;
-	transition: background-color 160ms ease, opacity 160ms ease;
+	transition:
+		background-color 160ms ease,
+		opacity 160ms ease;
 }
 
 .language-dialog__actions a:active {

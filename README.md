@@ -33,9 +33,11 @@ El español es el idioma predeterminado. Las páginas equivalentes en inglés es
 | Actividades | `/actividades/` | `/en/actividades/` |
 | Contacto    | `/contacto/`    | `/en/contacto/`    |
 
-`src/i18n/routes.ts` genera los enlaces localizados y permite cambiar de idioma conservando la página equivalente. Las rutas de la tabla son relativas al `base` de Astro; en el despliegue actual llevan el prefijo `/tiki-hostel`.
+`src/i18n/routes.ts` genera los enlaces localizados y permite cambiar de idioma conservando la página equivalente. Las rutas de la tabla son relativas al `base` de Astro; se publican en la raíz del dominio comercial.
 
 La elección explícita de idioma guarda `es` o `en` en `localStorage` con la clave `tiki-hostel:language-preference`, sin caducidad programada, hasta que se cambie la elección o se borren los datos del sitio. Si falla esa escritura, utiliza `sessionStorage`. La preferencia evita repetir la sugerencia; no reemplaza el idioma de la URL. Cerrar el diálogo con Escape no guarda una preferencia. La confirmación temporal usa únicamente `sessionStorage` (`tiki-hostel:language-toast-pending`) y se elimina al consumirse; si este almacenamiento no está disponible, la selección sigue funcionando, pero el aviso no se conserva entre páginas. Los indicadores de confirmación persistentes de versiones anteriores se descartan al inicializar la experiencia de idioma.
+
+El pie de página abre la política de privacidad y cookies en el idioma de la ruta. El diálogo describe ambos usos del almacenamiento del navegador y enlaza a Contacto en ese idioma.
 
 ## Desarrollo local
 
@@ -52,13 +54,11 @@ Para formatear un archivo en VS Code, instala las extensiones recomendadas del p
 
 ## Compilación y despliegue
 
-`npm run build` genera el sitio estático en `dist/`. `astro.config.mjs` establece `site: 'https://allanv17.github.io'` y `base: '/tiki-hostel'` para GitHub Pages. Los enlaces internos deben pasar por las funciones de rutas localizadas o por `withBase` para conservar ese prefijo; el layout lo considera también al generar URLs canónicas y `hreflang`.
-
-El flujo `.github/workflows/deploy.yml` ejecuta `npm run check` antes de `npm run build` y publica en GitHub Pages al recibir cambios en `main` o al ejecutarse manualmente. Si falla la comprobación de tipos, la compilación y el despliegue no continúan.
+`npm run build` genera en `dist/` el sitio estático para https://tikihostelometepe.net/ con `base: "/"`. Publicar el contenido de esa carpeta en la raíz del dominio comercial.
 
 ## Página 404
 
-`src/pages/404.astro` genera `dist/404.html`, que GitHub Pages sirve para rutas inexistentes bajo el proyecto. Reutiliza el layout, header y footer; ninguna sección de navegación queda activa y el CTA de consulta abre WhatsApp en el idioma correspondiente.
+`src/pages/404.astro` genera `dist/404.html`, que el hosting debe servir con estado HTTP 404 para rutas inexistentes. Reutiliza el layout, header y footer; ninguna sección de navegación queda activa y el CTA de consulta abre WhatsApp en el idioma correspondiente.
 
 El HTML contiene español visible y una plantilla inglesa inerte. `src/scripts/not-found.ts` selecciona inglés si la ruta solicitada, tras retirar `base`, comienza por el segmento `/en`; las demás rutas muestran español. La selección se realiza en la carga inicial y antes del intercambio de documento de `ClientRouter`. Los controles ES/EN enlazan a la ruta fallida equivalente, conservando búsqueda y fragmento, sin redirigir automáticamente al inicio. Las preferencias guardadas no sustituyen el idioma de la URL ni abren la sugerencia de idioma en esta página.
 
@@ -66,11 +66,9 @@ Sin JavaScript se muestra español y un enlace visible «Back to home» al inici
 
 ## Sitemap
 
-La integración oficial `@astrojs/sitemap` genera `dist/sitemap-index.xml` y `dist/sitemap-0.xml` durante `npm run build`, a partir de las páginas estáticas y de `site` y `base`. Actualmente el índice corresponde a `https://allanv17.github.io/tiki-hostel/sitemap-index.xml` y el segundo archivo contiene las ocho URLs ES/EN. No se añaden fechas de modificación, prioridades ni frecuencias de cambio.
+La integración oficial `@astrojs/sitemap` genera `dist/sitemap-index.xml` y `dist/sitemap-0.xml` durante `npm run build`, a partir de las páginas estáticas y de `site` y `base`. El índice corresponde a `https://tikihostelometepe.net/sitemap-index.xml` y el segundo archivo contiene las ocho URLs ES/EN. No se añaden fechas de modificación, prioridades ni frecuencias de cambio.
 
-El sitemap se genera tanto con `noindex` como en modo indexable; no modifica la protección `PUBLIC_ALLOW_INDEXING` ni bloquea el rastreo. Las relaciones multilingües se mantienen únicamente en los `hreflang` del HTML, ya completos y recíprocos, para evitar mantener la misma información en dos lugares. No se crea `robots.txt`.
-
-Al migrar al dominio definitivo, actualizar `site` y `base`, reconstruir y comprobar las ocho URLs del sitemap y sus canonical. Habilitar indexación seguirá requiriendo la aprobación y configuración explícitas descritas a continuación.
+El sitemap se genera tanto con `noindex` como en modo indexable; no modifica la protección `PUBLIC_ALLOW_INDEXING` ni bloquea el rastreo. Las relaciones multilingües se mantienen únicamente en los `hreflang` del HTML, ya completos y recíprocos, para evitar mantener la misma información en dos lugares. El archivo `public/robots.txt` permite el rastreo e indica la URL del índice.
 
 ## Metadatos sociales
 
@@ -78,20 +76,9 @@ El layout genera Open Graph para las ocho rutas: `og:type=website`, título y de
 
 No se declaran imágenes ni tarjetas Twitter/X mientras no haya fotografía social aprobada. Por ahora tampoco se duplican título y descripción en etiquetas `twitter:*`; se evaluarán al completar la tarjeta. Para añadir `og:image` se necesita una imagen aprobada con derechos de uso, accesible mediante URL HTTPS absoluta, sus dimensiones y tipo MIME reales, y un texto `og:image:alt` descriptivo en ES/EN. Entonces se podrá elegir y verificar la tarjeta de Twitter/X correspondiente. Las previsualizaciones actuales dependen de cada plataforma y aún no incluyen una imagen social declarada.
 
-## Control temporal de indexación
+## Indexación
 
-El layout añade una única etiqueta `<meta name="robots" content="noindex, follow">` a las ocho rutas salvo que `PUBLIC_ALLOW_INDEXING` tenga exactamente el valor `true`. La variable se evalúa durante la generación estática: cambiarla requiere reconstruir y desplegar. Ausente, vacía o con cualquier otro valor mantiene la protección; cambiar de dominio no la desactiva. No se bloquea el rastreo ni se crea `robots.txt`.
-
-En GitHub Actions, el workflow toma la variable de repositorio `PUBLIC_ALLOW_INDEXING` y usa `false` si no existe. Tras la aprobación del propietario:
-
-1. Revisar el dominio definitivo, `site`, `base`, canonical, `hreflang`, sitemap y configuración de rastreo antes de habilitar la indexación.
-2. En GitHub, abrir **Settings → Secrets and variables → Actions → Variables**, crear o actualizar la variable de repositorio `PUBLIC_ALLOW_INDEXING` con el valor `true` y ejecutar nuevamente **Deploy to GitHub Pages** desde **Actions → Run workflow** sobre `main`. El workflow reconstruye y despliega; cambiar solo la variable no actualiza el sitio publicado.
-3. Si se utiliza otro hosting, establecer `PUBLIC_ALLOW_INDEXING=true` en su entorno de build, ejecutar `npm run check` y `npm run build`, y publicar el nuevo `dist/`. Para una compilación local en PowerShell: `$env:PUBLIC_ALLOW_INDEXING = 'true'; npm run build`. Al terminar, retirar esa variable de la sesión con `Remove-Item Env:PUBLIC_ALLOW_INDEXING`.
-4. Inspeccionar el código fuente HTML de las ocho URLs publicadas: no debe aparecer `noindex`; revisar también que el hosting no envíe una cabecera `X-Robots-Tag` restrictiva y que canonical y alternancias utilicen las URLs finales. La ausencia de la etiqueta permite indexación sin necesitar `index, follow` explícito.
-
-Para volver al modo provisional, eliminar la variable o establecerla en `false` y reconstruir y desplegar. Solicitar `noindex` no retira inmediatamente páginas ya indexadas: el buscador necesita volver a rastrearlas.
-
-Las pruebas se ejecutan con `node --test tests/*.test.mjs`. La prueba de indexación compila con `true` y después sin la variable, comprueba las ocho rutas y las URLs del sitemap en ambos modos y deja `dist/` protegido. Esa compilación final es de prueba; para publicar un sitio indexable hay que reconstruir después con el valor aprobado.
+Las ocho páginas públicas son indexables en producción por defecto. Desarrollo y la página 404 usan `noindex, follow`. Para una compilación provisional, establecer `PUBLIC_ALLOW_INDEXING=false` y reconstruir. La suite `node --test tests/*.test.mjs` comprueba ambos modos. La última compilación de la prueba utiliza la configuración de producción.
 
 ## Estado y pendientes
 
@@ -99,7 +86,7 @@ Las pruebas se ejecutan con `node --test tests/*.test.mjs`. La prueba de indexac
 
 **Pendiente de confirmación:** textos y afirmaciones comerciales, parte de la fotografía, datos prácticos y enlaces externos de contacto, mapa, redes sociales. Los componentes y diccionarios muestran marcadores o destinos temporales para estos casos; su presencia no implica aprobación del contenido ni disponibilidad de la acción. Las URL y los datos finales deben confirmarse antes de sustituirlos.
 
-Información práctica utiliza el enlace de Google Maps confirmado para Tiki Hostel Ometepe; los horarios exactos de check-in y check-out y las políticas comerciales siguen pendientes de confirmación. El mapa de Contacto y los demás destinos provisionales conservan su estado pendiente.
+Información práctica utiliza el enlace de Google Maps confirmado para Tiki Hostel Ometepe; los horarios exactos de check-in y check-out y las políticas comerciales siguen pendientes de confirmación. Contacto utiliza el mismo enlace de Maps.
 
 ## Instrucciones para agentes
 

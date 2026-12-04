@@ -1,0 +1,130 @@
+---
+import type { SiteContent } from '../i18n';
+
+interface Props {
+	policy: SiteContent['shared']['footer']['privacy'];
+	contactHref: string;
+}
+
+const { policy, contactHref } = Astro.props;
+---
+
+<tiki-privacy>
+	<button
+		type="button"
+		class="privacy-link"
+		aria-haspopup="dialog"
+		aria-controls="privacy-dialog"
+	>
+		{policy.label}
+	</button>
+	<dialog id="privacy-dialog" aria-labelledby="privacy-title">
+		<header>
+			<h2 id="privacy-title" tabindex="-1" autofocus>
+				{policy.title}
+			</h2>
+			<button type="button" class="close" aria-label={policy.close}>
+				×
+			</button>
+		</header>
+		<p>{policy.intro}</p>
+		<p>{policy.storage}</p>
+		<p>{policy.external}</p>
+		<p>
+			{policy.contactIntro} <a href={contactHref}>{policy.contactLink}</a>.
+		</p>
+	</dialog>
+</tiki-privacy>
+
+<script>
+	if (!customElements.get('tiki-privacy')) {
+		customElements.define(
+			'tiki-privacy',
+			class extends HTMLElement {
+				connectedCallback() {
+					const dialog = this.querySelector('dialog')!;
+					const trigger =
+						this.querySelector<HTMLButtonElement>('.privacy-link')!;
+					trigger.onclick = () => {
+						trigger.focus({ preventScroll: true });
+						dialog.showModal();
+						dialog.scrollTop = 0;
+					};
+					this.querySelector<HTMLButtonElement>('.close')!.onclick = () =>
+						dialog.close();
+					dialog.querySelector('a')!.onclick = () => dialog.close();
+				}
+			},
+		);
+	}
+</script>
+
+<style>
+	.privacy-link,
+	.close {
+		border: 0;
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		cursor: pointer;
+	}
+
+	.privacy-link {
+		padding: 4px 0;
+		color: rgb(255 255 255 / 80%);
+	}
+
+	.privacy-link:hover,
+	.privacy-link:focus-visible,
+	dialog a {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	:global(html:has(#privacy-dialog[open])) {
+		overflow: hidden;
+	}
+
+	dialog {
+		inset: 0;
+		margin: auto;
+		width: min(38rem, calc(100% - 2rem));
+		max-height: calc(100dvh - 2rem);
+		overflow: auto;
+		overscroll-behavior: contain;
+		padding: clamp(1.25rem, 4vw, 2.5rem);
+		border: 1px solid var(--color-line);
+		border-radius: 18px;
+		background: var(--color-paper);
+		color: var(--color-ink);
+		font: 400 1rem/1.6 var(--font-body);
+	}
+
+	dialog::backdrop {
+		background: rgb(19 23 22 / 45%);
+	}
+
+	header {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+
+	h2 {
+		font: 400 clamp(1.5rem, 4vw, 2rem)/1.15 var(--font-display);
+	}
+	.close {
+		padding: 0;
+		min-width: 2rem;
+		min-height: 2rem;
+		font-size: 1.5rem;
+		line-height: 1;
+	}
+	p {
+		margin: 1rem 0 0;
+	}
+	dialog a {
+		color: var(--color-terracotta-text);
+	}
+</style>

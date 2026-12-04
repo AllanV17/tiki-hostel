@@ -86,13 +86,14 @@
 
 .hostel-hero__picture {
 	display: block;
+	border-radius: 16px;
+	overflow: hidden;
 }
 
 .hostel-hero__image {
 	display: block;
 	width: 100%;
 	height: clamp(340px, 34vw, 440px);
-	border-radius: 16px;
 	object-fit: cover;
 }
 
