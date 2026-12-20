@@ -408,8 +408,13 @@ summary:focus-visible {
 	object-position: center 72%;
 }
 
+.gallery-grid__item:nth-child(4) {
+	container-type: inline-size;
+}
+
 .gallery-grid__item:nth-child(4) .home-photo {
-	object-position: 60% center;
+	/* Keep the sun near the left edge as the card changes width. */
+	object-position: max(100%, calc(50% - 38cqw)) center;
 }
 
 .hero::before,

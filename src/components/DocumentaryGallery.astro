@@ -6,11 +6,11 @@ interface Props {
 import { Image } from 'astro:assets';
 import sharedLifeImage from '../assets/home/vida-compartida.jpg';
 import swingImage from '../assets/home/chicas-columpio-lago-volcan.png';
-import landscapeImage from '../assets/home/paisaje-ometepe.jpg';
+import sunsetImage from '../assets/home/atardecer-dorado-entre-volcanes.webp';
 import forestImage from '../assets/home/bosque-al-aire-libre.jpg';
 const { content } = Astro.props;
 
-const images = [swingImage, forestImage, sharedLifeImage, landscapeImage];
+const images = [swingImage, forestImage, sharedLifeImage, sunsetImage];
 ---
 
 <section
@@ -37,7 +37,9 @@ const images = [swingImage, forestImage, sharedLifeImage, landscapeImage];
 						format="webp"
 						width={640}
 						widths={[320, 640]}
-						sizes="auto, (max-width: 820px) 50vw, 25vw"
+						sizes={image === sunsetImage
+							? '(max-width: 400px) 320px, 640px'
+							: 'auto, (max-width: 820px) 50vw, 25vw'}
 						alt={content.home.gallery.imageAlts[index]}
 						class="home-photo"
 						loading="lazy"

@@ -54,7 +54,7 @@ Para formatear un archivo en VS Code, instala las extensiones recomendadas del p
 
 `npm run build` genera el sitio estático en `dist/`. `astro.config.mjs` establece `site: 'https://allanv17.github.io'` y `base: '/tiki-hostel'` para GitHub Pages. Los enlaces internos deben pasar por las funciones de rutas localizadas o por `withBase` para conservar ese prefijo; el layout lo considera también al generar URLs canónicas y `hreflang`.
 
-El flujo `.github/workflows/deploy.yml` ejecuta `npm run check` antes de `npm run build` y publica en GitHub Pages al recibir cambios en `main` o al ejecutarse manualmente. Si falla la comprobación de tipos, la compilación y el despliegue no continúan.
+El flujo `.github/workflows/deploy.yml` ejecuta `npm run check` antes de `npm run build` y publica en GitHub Pages con cada push a `actualizacion-portafolio` o al seleccionar esa rama en una ejecución manual. El entorno `github-pages` debe permitir únicamente esa rama mediante una regla de tipo `Branch`. Si falla la comprobación de tipos, la compilación y el despliegue no continúan.
 
 ## Página 404
 
@@ -85,7 +85,7 @@ El layout añade una única etiqueta `<meta name="robots" content="noindex, foll
 En GitHub Actions, el workflow toma la variable de repositorio `PUBLIC_ALLOW_INDEXING` y usa `false` si no existe. Tras la aprobación del propietario:
 
 1. Revisar el dominio definitivo, `site`, `base`, canonical, `hreflang`, sitemap y configuración de rastreo antes de habilitar la indexación.
-2. En GitHub, abrir **Settings → Secrets and variables → Actions → Variables**, crear o actualizar la variable de repositorio `PUBLIC_ALLOW_INDEXING` con el valor `true` y ejecutar nuevamente **Deploy to GitHub Pages** desde **Actions → Run workflow** sobre `main`. El workflow reconstruye y despliega; cambiar solo la variable no actualiza el sitio publicado.
+2. En GitHub, abrir **Settings → Secrets and variables → Actions → Variables**, crear o actualizar la variable de repositorio `PUBLIC_ALLOW_INDEXING` con el valor `true` y ejecutar nuevamente **Deploy to GitHub Pages** desde **Actions → Run workflow** sobre `actualizacion-portafolio`. El workflow reconstruye y despliega; cambiar solo la variable no actualiza el sitio publicado.
 3. Si se utiliza otro hosting, establecer `PUBLIC_ALLOW_INDEXING=true` en su entorno de build, ejecutar `npm run check` y `npm run build`, y publicar el nuevo `dist/`. Para una compilación local en PowerShell: `$env:PUBLIC_ALLOW_INDEXING = 'true'; npm run build`. Al terminar, retirar esa variable de la sesión con `Remove-Item Env:PUBLIC_ALLOW_INDEXING`.
 4. Inspeccionar el código fuente HTML de las ocho URLs publicadas: no debe aparecer `noindex`; revisar también que el hosting no envíe una cabecera `X-Robots-Tag` restrictiva y que canonical y alternancias utilicen las URLs finales. La ausencia de la etiqueta permite indexación sin necesitar `index, follow` explícito.
 
